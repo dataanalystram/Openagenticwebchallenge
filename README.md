@@ -43,6 +43,25 @@ The work is the same in every country:
 - **No AI key? It still works.** "Check practices now" reads every practice's public status file
   after one consent dialog, and applies the same rules in the page.
 
+### Real data you can use today
+
+The demo practices show how it works once practices publish a status. To make it useful now,
+the Irish finder also loads the **real HSE list of 2,876 GPs with a medical card contract**
+(PCRS, published 30 December 2026), grouped by Local Health Office. Your Eircode routing key picks
+the health area. The list doesn't say who is taking new patients, so you phone them and log each
+answer with one button. Phone answers go into the same chained record, marked "phone call".
+
+When practices say no, **Write my letter** turns the record into a letter to the body that can
+help: the HSE (which assigns a GP after 3 refusals), your Integrated Care Board in England,
+Health Care Connect in Ontario, or your health plan in the US. You fill in your own details and
+send it yourself. OpenList sends nothing.
+
+| Real HSE list, with one-tap logging | A letter built from your record |
+| --- | --- |
+| ![Real medical card GPs near Limerick](docs/screenshots/11-real-hse-list.png) | ![The letter](docs/screenshots/10-letter.png) |
+
+The list is refreshed with `python3 tools/import-hse-gms.py` (see the file for the steps).
+
 | Consent first | Answers, sorted | A record you can take to the HSE |
 | --- | --- | --- |
 | ![Consent dialog](docs/screenshots/04-consent.png) | ![Results](docs/screenshots/05-results.png) | ![Record](docs/screenshots/06-record.png) |
@@ -139,9 +158,9 @@ Every waiver and its reason is recorded at the top of each stylesheet.
 
 | Criterion | Evidence |
 | --- | --- |
-| Technical implementation | 8 live sites pass the Stage 1 conformance check (below). Cross-origin partner calls with consent, a bridge that shares reads with everyone and the request only with the finder, a hash-chained record, an MCP server, WebMCP, and 58 automated tests. |
+| Technical implementation | 8 live sites pass the Stage 1 conformance check (below). Cross-origin partner calls with consent, a bridge that shares reads with everyone and the request only with the finder, a hash-chained record, an MCP server, WebMCP, and 65 automated tests. |
 | Design | One page tells the story: the problem, the search, the answers, the record and how the agents work. Plain language throughout, every figure sourced and dated, and works without a key. |
-| Potential impact | A measured problem in four countries, the route that matters when you're refused, and a kit any practice can deploy in minutes. The status format and record are reusable by any agent site. |
+| Potential impact | A measured problem in four countries. In Ireland it works today on the real HSE list of 2,876 medical card GPs, and turns refusals into a letter for GP assignment. A kit any practice can deploy in minutes, and a status format and record any agent site can reuse. |
 | Quality of the idea | Agents ask the practices themselves, so answers come from the source, and every "no" becomes evidence. Privacy is by design: no account, no server-side data, and no names in agent traffic. |
 
 ### Try it in two minutes
@@ -150,7 +169,8 @@ Every waiver and its reason is recorded at the top of each stylesheet.
 2. Look at **Your record**: four dated, chained lines and what they mean.
 3. In **Ask OpenList**, open AI model settings and choose **Connect with OpenRouter** (free model) or paste a key. Ask: "I have a medical card and live in V94. Who can take me?" Approve each practice's card.
 4. Say "Ask Curragower to add me". The practice's own window opens.
-5. Switch the country to the United States, choose private insurance, ZIP 02115 and plan "Aetna", and see "not in your insurance network".
+5. Under **Real medical card GPs near Limerick**, press **Said no** on two real practices, then **Write my letter** in your record.
+6. Switch the country to the United States, choose private insurance, ZIP 02115 and plan "Aetna", and see "not in your insurance network".
 
 ## Testing
 
@@ -223,9 +243,22 @@ node hub/build-hub.mjs --env pages --out site     # then publish site/ to the gh
 | `tests/` | Node tests |
 | `vendor/agentify/` | The open agentic web browser runtime and network build tools, vendored unchanged (Apache 2.0) |
 
+## Contest rules check
+
+| Rule (Devpost official rules) | How OpenList meets it |
+| --- | --- |
+| Public, conforming `.json` agent network, browser `runtime`, interface | Every site publishes `agent-manifest.json`, a network file and `runtime/`, with a chat panel and settings. All 8 pass `conformance/check_site.mjs`. |
+| Optional interface to configure LLMs and keys | AI model settings: Connect with OpenRouter or Otari, or paste a key. The key goes only to the chosen router (check P6). No key is ever in the site files. |
+| Agents interact with the site, other agentic sites, and can be called | Site actions on every page, cross-origin calls from the finder to 7 practice sites, and a bridge plus MCP so other agents can call them. |
+| Free, unrestricted testing until judging ends | Free hosting, no account, and a no-key path for every judge. |
+| Original work, open source used within its licence | MIT code. The vendored runtime is Apache 2.0 (see `NOTICE.md`), and Hallmark's tokens are MIT. |
+| Third-party data authorised | HSE PCRS list and cited figures are public. Demo practices are made up and labelled. |
+| Video under 2 minutes, entrant on camera, no copyrighted music | To be recorded by the entrant. `docs/SUBMISSION.md` has a script. |
+
 ## Limits, honestly
 
-- The practices are demos with made-up data, labelled on every page. A real rollout needs real
+- The 7 status-publishing practices are demos with made-up data, labelled on every page. The
+  HSE list is real, but it shows contracts, not who is taking patients. A real rollout needs
   practices to publish their status.
 - The record proves what was saved in your browser and in what order. It isn't a signed
   statement from a practice.

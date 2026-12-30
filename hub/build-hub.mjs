@@ -72,7 +72,7 @@ class HubBuilder {
   async build() {
     await rm(this.out, { recursive: true, force: true });
     await mkdir(path.join(this.out, "js"), { recursive: true });
-    for (const name of ["finder-page.js", "record-store.js", "finder-tools.js", "directory.js"]) {
+    for (const name of ["finder-page.js", "record-store.js", "finder-tools.js", "directory.js", "next-steps.js"]) {
       await cp(path.join(HUB, "js", name), path.join(this.out, "js", name));
     }
     await cp(path.join(ROOT, "kit", "template", "js", "openlist-core.js"), path.join(this.out, "js", "openlist-core.js"));
@@ -89,6 +89,7 @@ class HubBuilder {
     await this.write("js/hub-data.js", this.dataModule());
     await this.write("directory.json", `${JSON.stringify({ format: "openlist-directory/1", generated: this.countries.checked, practices: this.directory }, null, 2)}\n`);
     await this.write("countries.json", `${JSON.stringify(this.countries, null, 2)}\n`);
+    await cp(path.join(ROOT, "data", "ie-gms-gps.json"), path.join(this.out, "ie-gms-gps.json"));
     await this.write("index.html", this.page());
     await this.write(`${NETWORK}.hocon`, this.hocon());
     await this.write("agent-manifest.json", `${JSON.stringify(this.manifest(), null, 2)}\n`);
@@ -99,7 +100,7 @@ class HubBuilder {
     await this.write("robots.txt", "User-agent: *\nAllow: /\n");
     // GitHub Pages runs Jekyll unless told not to, and Jekyll drops the .well-known folder.
     await this.write(".nojekyll", "");
-    await this.write("_headers", PracticeBuilder.headers([`/${NETWORK}.network.json`, "/directory.json", "/countries.json", "/llms.txt", "/.well-known/agent-card.json"]));
+    await this.write("_headers", PracticeBuilder.headers([`/${NETWORK}.network.json`, "/directory.json", "/countries.json", "/ie-gms-gps.json", "/llms.txt", "/.well-known/agent-card.json"]));
     execFileSync(process.execPath, [path.join(VENDOR, "scripts", "build_network.mjs"), path.join(this.out, `${NETWORK}.hocon`), "--manifest", path.join(this.out, "agent-manifest.json")], { stdio: "inherit" });
   }
 
@@ -407,8 +408,9 @@ class HubBuilder {
   </div></section>
   <section class="figures" aria-label="The problem in figures"><div class="wrap">
     <div class="figure-cell"><strong>3 in 4</strong><p>Irish GPs were not taking new medical card patients.</p><a href="${esc(ie[0].url)}" rel="noopener">${esc(ie[0].source)}</a></div>
-    <div class="figure-cell"><strong>5.9 million</strong><p>adults in Canada have no regular primary care.</p><a href="${esc(c.CA.stats[0].url)}" rel="noopener">${esc(c.CA.stats[0].source)}</a></div>
-    <div class="figure-cell"><strong>102 million</strong><p>people in the US live in primary care shortage areas.</p><a href="${esc(c.US.stats[0].url)}" rel="noopener">${esc(c.US.stats[0].source)}</a></div>
+    <div class="figure-cell"><strong>2,876</strong><p>GPs are on the HSE medical card list. None of it says who is taking new patients.</p><a href="https://www.sspcrs.ie/libr/html/AllGPs_GMSContract.pdf" rel="noopener">HSE PCRS list, 30 December 2026</a></div>
+    <div class="figure-cell"><strong>5.9 million</strong><p>adults in Canada have no regular family doctor or nurse practitioner.</p><a href="${esc(c.CA.stats[0].url)}" rel="noopener">${esc(c.CA.stats[0].source)}</a></div>
+    <div class="figure-cell"><strong>102 million</strong><p>people in the US live in areas short of primary care.</p><a href="${esc(c.US.stats[0].url)}" rel="noopener">${esc(c.US.stats[0].source)}</a></div>
   </div></section>
   <main id="main">
   <div class="wrap page-body">
@@ -428,6 +430,17 @@ class HubBuilder {
         </form>
         <p id="results-notice" class="muted" role="status"></p>
         <div id="results" hidden></div>
+        <div id="real-gps" class="real-gps" hidden>
+          <div class="sheet-head"><h3>Real medical card GPs <span id="real-gps-place">near you</span></h3><span class="muted">HSE list, published <span id="real-gps-published"></span></span></div>
+          <p class="real-gps-lead">These are real GPs with a medical card contract. The HSE list does not say who is taking new patients, so phone them and log each answer. Three refusals let the HSE assign you a GP.</p>
+          <div class="real-gps-tools">
+            <label>Health area<select id="real-gps-area"></select></label>
+            <label>Search a street, town or GP<input id="real-gps-filter" type="search" autocomplete="off"></label>
+          </div>
+          <p id="real-gps-count" class="muted"></p>
+          <ul id="real-gps-list" class="real-gps-list"></ul>
+          <button type="button" class="small ghost" id="real-gps-more" hidden>Show all</button>
+        </div>
       </div>
     </section>
 
@@ -474,13 +487,27 @@ class HubBuilder {
         <p id="record-empty" class="muted">Run a check or ask the assistant.</p>
         <table class="record"><thead><tr><th>#</th><th>When</th><th>Practice</th><th>Patient type</th><th>Answer</th><th>How</th><th>Fingerprint</th></tr></thead><tbody id="record-rows"></tbody></table>
         <p id="record-verify" class="muted"></p>
+        <form id="phone-form" class="phone-form">
+          <label>Phoned a practice yourself? Practice name<input id="phone-practice" autocomplete="off" maxlength="160"></label>
+          <label>What they said<select id="phone-outcome"><option value="closed">Said no</option><option value="waitlist">Waiting list</option><option value="can_register">Can take me</option></select></label>
+          <button type="submit" class="small ghost">Add to my record</button>
+        </form>
         <div class="record-actions">
-          <button type="button" class="small" id="record-print">Print or save as PDF</button>
+          <button type="button" class="small" id="letter-open">Write my letter</button>
+          <button type="button" class="small ghost" id="record-print">Print or save as PDF</button>
           <button type="button" class="small ghost" id="record-download">Download (JSON)</button>
           <button type="button" class="small ghost" id="record-clear">Delete my record</button>
         </div>
       </div>
     </section>
+
+    <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-heading">
+      <h2 id="letter-heading">Your letter</h2>
+      <p class="muted">Built from your record. Fill in the parts in square brackets, then send it yourself. OpenList sends nothing.</p>
+      <pre id="letter-text" class="letter-text"></pre>
+      <p id="letter-said" class="muted" role="status"></p>
+      <div class="record-actions"><button type="button" class="small" id="letter-copy">Copy the letter</button><button type="button" class="small ghost" id="letter-close">Close</button></div>
+    </dialog>
 
     <section id="assistant" class="assistant block" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask OpenList</h2>
