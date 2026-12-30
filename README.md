@@ -124,7 +124,7 @@ with limited places, such as childcare, dentists and home care.
 
 ## Design
 
-The pages use the Almanac theme from [Hallmark](https://github.com/Nutlope/hallmark), an open design system that rejects AI-default patterns. The look is a reference book's: slate paper, blue-black ink, two rule weights, square corners and one deep accent. Each practice page uses its own colour from its status file as that accent. Every colour and font is a token, and the fonts are self-hosted, so the pages make no third-party requests.
+The pages follow [Hallmark](https://github.com/Nutlope/hallmark), an open design system that rejects AI-default patterns. They use its Almanac structure (two rule weights, square corners, tables set like a reference book) in OpenList’s own teal and cream colours. Each practice page uses its own colour from its status file as that accent. Every colour and font is a token, and the fonts are self-hosted, so the pages make no third-party requests.
 
 The pages were checked with Hallmark's `sloplint` at eight widths in a real browser:
 

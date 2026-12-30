@@ -1,6 +1,6 @@
-/* Hallmark · shape: Ledger · genre: editorial · theme: Almanac (deal 1/3, seed openlist-find-who-will-d761·30b037db·2026-12-30·r0) · job: try (check practices near you) · draw: manual
+/* Hallmark · shape: Ledger · genre: editorial · theme: Almanac structure in OpenList colours (deal 1/3, seed openlist-find-who-will-d761·30b037db·2026-12-30·r0) · job: try (check practices near you) · draw: manual
  * hero: Split, head and one action left, the printed register right · nav: edge-aligned wordmark and five links · footer: a plain colophon · imagery: none, the product itself (the record) · signature: the answer register, set like a printed table
- * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+ * axes: light/grotesk-sans/teal (the owner's palette, by request) · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H3 E3 S3 R2 V3 · weakest: R (a tool page carries four country guides), kept them in one tab set so one country shows at a time */
 /* waive 58: the page is a working tool and a reference (four country guides, a kit, agent endpoints); copy was cut by about 40% and each section holds one idea
  * waive 49b: source citations keep their full titles, which wrap on a phone
@@ -27,18 +27,27 @@ code, pre { font-family: var(--font-outlier); font-size: var(--text-sm); }
 
 /* Demo note and header */
 .demo-note { background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-sm); padding: var(--space-xs) var(--gutter); text-align: center; border-bottom: var(--rule-hair) solid var(--color-rule); }
-header.top { border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+header.top { background: var(--color-accent); border-bottom: var(--rule-hair) solid var(--color-accent-2); }
+header.top .logo, header.top nav a { color: var(--color-on-teal); }
+header.top nav a:hover { text-decoration-color: var(--color-highlight); }
 header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; padding-block: var(--space-md); }
 .logo { display: inline-flex; align-items: center; gap: var(--space-xs); font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration: none; }
 .logo svg { width: 28px; height: 28px; }
 header.top nav { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
-header.top nav a { font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; }
-header.top nav a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+header.top nav a { font-size: var(--text-sm); color: var(--color-on-teal); text-decoration: none; }
+header.top nav a:hover { text-decoration: underline; text-decoration-color: var(--color-highlight); }
 
 /* Hero: the head and one action, beside the printed register */
+.hero { background: var(--color-accent); color: var(--color-on-teal); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; min-height: min(44rem, calc(100svh - 10rem)); padding-block: var(--space-2xl); }
-.hero h1 { font-size: var(--text-display); letter-spacing: -0.035em; line-height: 0.95; max-width: 11ch; color: var(--color-ink); }
-.hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
+.hero h1 { font-size: var(--text-display); letter-spacing: -0.035em; line-height: 0.95; max-width: 11ch; color: var(--color-on-teal); }
+.hero .lead { margin-top: var(--space-lg); color: var(--color-on-teal-muted); }
+.hero .button-link { background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-ink); }
+.hero .button-link:hover { background: var(--color-sheet); border-color: var(--color-sheet); }
+.hero .button-link.ghost { background: transparent; color: var(--color-on-teal); border-color: var(--color-on-teal); }
+.hero .button-link.ghost:hover { background: var(--color-accent-2); }
+.hero .button-link:focus-visible { outline-color: var(--color-highlight); }
+.hero .sheet { border-top-color: var(--color-highlight); color: var(--color-ink-2); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); align-items: center; }
 
 /* The sheet: the printed page laid on the slate */
@@ -66,7 +75,7 @@ th.num { font-family: var(--font-body); }
 .figures .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .figure-cell { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; }
 .figure-cell + .figure-cell { border-left: var(--rule-hair) solid var(--color-rule); padding-left: var(--space-lg); }
-.figure-cell strong { display: block; font: 500 var(--text-2xl)/1.1 var(--font-outlier); letter-spacing: -0.04em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.figure-cell strong { display: block; font: 500 var(--text-2xl)/1.1 var(--font-outlier); letter-spacing: -0.04em; color: var(--color-accent); font-variant-numeric: tabular-nums; }
 .figure-cell p { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
 .figure-cell a { font-size: var(--text-xs); color: var(--color-muted); }
 
@@ -110,6 +119,7 @@ button.small { padding: var(--space-xs) var(--space-sm); }
 
 /* How the agents work: the one ink band */
 .band-ink { background: var(--color-ink); color: var(--color-paper); }
+.band-ink .lane-tag { color: var(--color-highlight); }
 .band-ink .wrap { padding-block: var(--space-2xl); }
 .band-ink h2 { color: var(--color-sheet); }
 .band-ink p.intro { color: var(--color-paper); max-width: var(--measure); font-size: var(--text-lead); margin-top: var(--space-sm); }
@@ -122,7 +132,7 @@ button.small { padding: var(--space-xs) var(--space-sm); }
 .lane span:last-child { font-size: var(--text-sm); color: var(--color-paper); }
 ol.flow { list-style: none; counter-reset: flow; margin: var(--space-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); }
 ol.flow li { counter-increment: flow; display: grid; grid-template-columns: 2.5ch minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-muted); }
-ol.flow li::before { content: counter(flow, decimal-leading-zero); font: 500 var(--text-sm)/1.6 var(--font-outlier); color: var(--color-paper-3); }
+ol.flow li::before { content: counter(flow, decimal-leading-zero); font: 500 var(--text-sm)/1.6 var(--font-outlier); color: var(--color-highlight); }
 ol.flow b { color: var(--color-sheet); font-weight: 500; font-family: var(--font-display); }
 .band-ink .muted { color: var(--color-paper-3); margin-top: var(--space-lg); }
 
@@ -138,11 +148,11 @@ table.record td:first-child { font-family: var(--font-outlier); font-variant-num
 .tabs { display: flex; gap: var(--space-lg); flex-wrap: wrap; border-bottom: var(--rule-hair) solid var(--color-rule); margin-bottom: var(--space-lg); }
 .tabs [role="tab"] { background: transparent; color: var(--color-ink-2); border: 0; border-bottom: var(--rule-bar) solid transparent; border-radius: 0; padding: var(--space-xs) 0; font-size: var(--text-md); }
 .tabs [role="tab"]:hover { color: var(--color-ink); background: transparent; border-bottom-color: var(--color-rule-2); }
-.tabs [role="tab"][aria-selected="true"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
 .country-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); }
 .country-grid h3 { margin-bottom: var(--space-md); }
 .stat { padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
-.stat { border-top: var(--rule-bar) solid var(--color-ink); }
+.stat { border-top: var(--rule-bar) solid var(--color-accent); }
 .stat p { font: 500 var(--text-2xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 24ch; text-wrap: balance; }
 .stat a { font-size: var(--text-xs); color: var(--color-muted); }
 .route { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-lg); display: grid; gap: var(--space-sm); align-content: start; }

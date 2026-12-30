@@ -263,7 +263,7 @@ class HubBuilder {
       allowed_peers: [...new Set(this.directory.map((p) => new URL(p.page).origin))],
       peer_policy: { mode: "closed", deny_origins: [], note: "Calls only the GP practice sites in allowed_peers, after the visitor agrees on a card for each." },
       agent_mcp: { protocol: "openlist-agent-mcp/v1", network: NETWORK, front_man: NETWORK, available: false, reason: "This is a static bundle; a public MCP facade requires an application host." },
-      theme: { primary: "#970d63" },
+      theme: { primary: "#0f4c4a" },
       linking: {
         protocol: "openlist-link/v1",
         exports: [{ network: NETWORK, front_man: NETWORK, aliases: [NETWORK], url: NETWORK }],
@@ -397,9 +397,9 @@ class HubBuilder {
         <thead><tr><th>Practice</th><th>Answer</th><th class="num">First visit</th></tr></thead>
         <tbody>
           <tr><td>Curragower Family Practice</td><td><span class="chip can_register">Can take you</span></td><td class="num">6 days</td></tr>
-          <tr><td>Abbey River Medical Centre</td><td><span class="chip closed">Full</span></td><td class="num">None</td></tr>
-          <tr><td>Ballinacurra Road Surgery</td><td><span class="chip closed">Full</span></td><td class="num">None</td></tr>
-          <tr><td>Mungret Gate Health</td><td><span class="chip closed">Full</span></td><td class="num">None</td></tr>
+          <tr><td>Abbey River Medical Centre</td><td><span class="chip closed">Full</span></td><td class="num muted">No place</td></tr>
+          <tr><td>Ballinacurra Road Surgery</td><td><span class="chip closed">Full</span></td><td class="num muted">No place</td></tr>
+          <tr><td>Mungret Gate Health</td><td><span class="chip closed">Full</span></td><td class="num muted">No place</td></tr>
         </tbody>
       </table>
       <figcaption class="sheet-foot">Each line came from the practice’s own agent and is saved with its date.</figcaption>
@@ -556,9 +556,9 @@ class HubBuilder {
    */
   static logo(inline = false) {
     // Inline in the page, the mark takes the page's own tokens; as a favicon it carries its own colours.
-    const box = inline ? "var(--color-ink)" : "#060e15";
-    const line = inline ? "var(--color-sheet)" : "#eef1f4";
-    const tick = inline ? "var(--color-accent-ink)" : "#d84a92";
+    const box = inline ? "var(--color-highlight)" : "#0f4c4a";
+    const line = inline ? "var(--color-accent)" : "#f7f4ec";
+    const tick = inline ? "var(--color-accent)" : "#e8a33d";
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"${inline ? ' aria-hidden="true"' : ""}><rect width="64" height="64" rx="4" style="fill:${box}"/><path d="M16 22h20M16 32h14M16 42h10" style="stroke:${line}" stroke-width="5" stroke-linecap="square"/><path d="M36 41l6 6 11-14" fill="none" style="stroke:${tick}" stroke-width="5" stroke-linecap="square"/></svg>`;
     return inline ? svg : `${svg}\n`;
   }

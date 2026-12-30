@@ -1,4 +1,4 @@
-/* Almanac tokens (Hallmark theme) plus the shared scale. Every colour and font on OpenList pages comes from here. */
+/* Hallmark's Almanac structure with OpenList's own colours, plus the shared scale. Every colour and font on OpenList pages comes from here. */
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -10,11 +10,13 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(84% 0.012 245); --color-paper-2: oklch(81% 0.012 245); --color-paper-3: oklch(77% 0.012 245);
-  --color-ink: oklch(16% 0.020 245); --color-ink-2: oklch(24% 0.018 245); --color-muted: oklch(38% 0.016 245);
-  --color-rule: oklch(73% 0.013 240); --color-rule-2: oklch(32% 0.018 240);
-  --color-accent: oklch(45% 0.180 350); --color-accent-2: oklch(37% 0.160 350); --color-accent-ink: oklch(97% 0.006 245); --color-focus: oklch(46% 0.190 350);
-  --color-sheet: oklch(93.5% 0.008 245);
+  /* OpenList palette: warm cream paper, deep teal, green-black ink, one amber highlight. Calm and clinical, easy to read. */
+  --color-paper: #f7f4ec; --color-paper-2: #efeadf; --color-paper-3: #e2dbcc;
+  --color-ink: #14211f; --color-ink-2: #26332f; --color-muted: #52605d;
+  --color-rule: #ddd8cb; --color-rule-2: #3a4a46;
+  --color-accent: #0f4c4a; --color-accent-2: #0a3836; --color-accent-ink: #fbf8f1; --color-focus: #1c7a72;
+  --color-sheet: #fffdf8;
+  --color-teal-2: #1c7a72; --color-highlight: #e8a33d; --color-on-teal: #fbf8f1; --color-on-teal-muted: #cfe0da;
   --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Newsreader", ui-serif, Georgia, serif;
   --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
