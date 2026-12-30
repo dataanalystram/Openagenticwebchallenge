@@ -1,78 +1,98 @@
 # OpenList: find a GP who will actually take you
 
-**Live demo:** https://openlist.somarajuramprasadie.workers.dev/
+**Try it:** https://openlist.somarajuramprasadie.workers.dev/ · **Agent network:** `https://openlist.somarajuramprasadie.workers.dev/openlist_guide`
 
-In Ireland, three in four GPs were not taking new medical card patients (Irish College
-of GPs research, 2025). 5,775 people asked the HSE for help finding a GP in just the
-first seven months of 2026. Canada has 5.9 million adults with no regular primary care.
-In the US, 102 million people live in primary care shortage areas. Everywhere the work
-is the same: people phone practice after practice, nobody keeps track, and when nobody
-can take them they have no evidence to take to the official route.
+![OpenList home page](docs/screenshots/01-home.png)
 
-OpenList fixes that with the open agentic web.
+## The problem
 
-- **Each GP practice runs its own agent, on its own website.** It publishes a small status
-  file (`openlist.json`) and an agent network that answers "can you take a medical card
-  patient in V94?" from the practice's own rules. There's no platform in the middle and no
-  central database.
-- **OpenList asks the practices for you.** Its agent calls each practice's agent network
-  in your browser, on your own AI key, after a consent card for each one. Only a short
-  question is sent, never your name.
-- **Every answer becomes evidence.** Answers are dated and hash-chained into a record that
-  stays in your browser. In Ireland, medical card and GP visit card holders refused by
-  3 GPs can ask the HSE to assign one, and the record shows exactly who said no and when.
-- **You join on the practice's own site.** When a practice can take you, its own window
-  opens. You check the request and type your details there, never in the chat.
-- **It works without an AI key too.** "Check practices now" reads every practice's public
-  status file, after a consent dialog, and applies the same rules in the page.
-- **Four countries, one model.** Ireland (private, medical card, GP visit card), England
-  (NHS in-area, out-of-area, temporary), Ontario (OHIP) and the US (insurance network,
-  Medicare, Medicaid, self-pay), each with its official route when you are refused.
+Finding a family doctor who is taking new patients has turned into a part-time job.
 
-## What's in the demo
-
-| Site | Country | What it shows |
-| --- | --- | --- |
-| [OpenList finder](https://openlist.somarajuramprasadie.workers.dev/) | all | Search, no-key check, agent that asks practices, record, country guides, Practice Kit |
-| [Curragower Family Practice](https://openlist-curragower.somarajuramprasadie.workers.dev/) | IE | Open to medical card and GP visit card, private waiting list |
-| [Abbey River Medical Centre](https://openlist-abbeyriver.somarajuramprasadie.workers.dev/) | IE | Closed to cards, private waiting list |
-| [Ballinacurra Road Surgery](https://openlist-ballinacurra.somarajuramprasadie.workers.dev/) | IE | Open to private only |
-| [Mungret Gate Health](https://openlist-mungretgate.somarajuramprasadie.workers.dev/) | IE | Closed, no waiting list |
-| [Kirkstall Lane Surgery](https://openlist-kirkstall.somarajuramprasadie.workers.dev/) | UK | NHS in-area and temporary |
-| [Danforth Green Family Health](https://openlist-danforth.somarajuramprasadie.workers.dev/) | CA | Through Health Care Connect |
-| [Riverway Community Primary Care](https://openlist-riverway.somarajuramprasadie.workers.dev/) | US | Insurance networks, Medicaid, sliding fee |
-
-Every practice is made up and labelled as a demo. No request reaches a real doctor.
-
-## How it meets the open agentic web spec
-
-- Each site publishes `agent-manifest.json` and its resolved `<network>.network.json`, and runs
-  the network in the visitor's browser with the browser runtime (no server needed).
-- Inference is pluggable: the visitor brings a key (or connects OpenRouter) in AI model
-  settings; the key goes only to the chosen router.
-- Peers: the finder lists each practice's origin in `allowed_peers` with a closed peer
-  policy, and calls each practice network only after a consent card.
-- Site actions are grounded in the page's own code: reads (`check_eligibility`), reversible
-  writes (`set_search`, `record_answer`) and irreversible actions (`request_registration`,
-  `clear_record`) that the visitor confirms in a dialog that shows the site's own check.
-- Practices share reads with every site through their action bridge, and share
-  `request_place` only with the finder. It opens in the practice's own window.
-- Fail-closed: refusals return the site's reason and nothing changes; personal details
-  never enter partner requests or agent-visible state.
-
-## Readable by every kind of agent
-
-| Layer | Where |
+| | The evidence |
 | --- | --- |
-| Open agentic web | `agent-manifest.json`, `<network>.network.json`, action bridge |
-| OpenList status format | `openlist.json` on each practice ([schema](kit/openlist-status.schema.json)) |
-| MCP (Streamable HTTP, read-only) | `https://openlist.somarajuramprasadie.workers.dev/mcp`: `find_gp_practices`, `get_country_guide` |
-| WebMCP | Page tools: `find_gp_practices`, `get_country_guide` (finder), `get_practice_status`, `check_eligibility` (practice) |
-| llms.txt | `/llms.txt` on every site |
-| A2A agent card | `/.well-known/agent-card.json` on every site |
-| schema.org | `MedicalClinic` JSON-LD with `isAcceptingNewPatients` on every practice page |
+| Ireland | Three in four GPs were not taking new medical card patients (Irish College of GPs research, reported by The Irish Times, 17 May 2025). 5,775 medical card and GP visit card holders asked the HSE for help finding a GP between January and July 2026 (RTÉ News, 5 August 2026). |
+| England | One full-time GP for every 2,220 patients (The BMJ, NHS workforce data, 18 February 2026). Only 56.9% found it easy to reach their practice by phone (GP Patient Survey 2026). |
+| Canada | 5.9 million adults have no regular primary care provider (OurCare, 2025). |
+| United States | 102 million people live in primary care shortage areas (HRSA, September 2026). New patients also have to match the practice's insurance networks. |
+
+The work is the same in every country:
+
+1. **You phone practice after practice**, during working hours. Most say "we're full", and some never answer.
+2. **Nothing tells you who is open to someone like you.** Directories list practices, not whether they take medical card, NHS out-of-area, OHIP or Medicaid patients this week.
+3. **Nobody keeps the evidence.** In Ireland, the HSE assigns a GP to a medical card or GP visit card holder refused by 3 practices. People rarely have a dated list of who said no.
+4. **Practices answer the same call over and over.**
+
+## What OpenList does
+
+![The problem we solve, as shown on the site](docs/screenshots/02-problem.png)
+
+- **Every practice runs its own agent on its own website.** With the OpenList Practice Kit, a
+  practice fills in one JSON file and gets its page, a public status file (`openlist.json`), its
+  own agent network and an action bridge. Its own code decides every answer. There's no central
+  platform or database.
+- **OpenList asks the practices for you.** Its agent calls each practice's agent network in your
+  browser, on your own AI key, after you approve a card naming that practice. The practice gets
+  a short question such as "Can you take a medical card patient in V94?", and never your name.
+- **Every answer becomes evidence.** Answers are dated and hash-chained into a record that stays
+  in your browser. OpenList then tells you what the record means under your country's rules,
+  for example "3 refusals recorded: the HSE can now assign you a GP, 1800 700 700".
+- **You join on the practice's own site.** When a practice can take you, its own window opens.
+  You check the request and type your details there, never in the chat.
+- **No AI key? It still works.** "Check practices now" reads every practice's public status file
+  after one consent dialog, and applies the same rules in the page.
+
+| Consent first | Answers, sorted | A record you can take to the HSE |
+| --- | --- | --- |
+| ![Consent dialog](docs/screenshots/04-consent.png) | ![Results](docs/screenshots/05-results.png) | ![Record](docs/screenshots/06-record.png) |
+
+## How the agents work
+
+![How the agents work](docs/screenshots/03-how-agents-work.png)
+
+```
+ You (your browser, your key)        OpenList site                         Each practice's own site
+ ───────────────────────────         ─────────────                         ────────────────────────
+ "Medical card, V94.            ──▶  openlist_guide (front agent)
+  Who can take me?"                   │  website_list_practices  (directory, by area)
+                                      │
+                                      │  consent card per practice  ◀── you approve or decline
+                                      ├────────────────────────────────▶  curragower_desk
+                                      │  "Can you take a medical_card        │ website_check_eligibility
+                                      │   patient in V94?"                   │ (practice's own code, own origin)
+                                      │◀──────────── "Yes, first appt ~6 days"┘
+                                      │
+                                      └─▶ openlist_records
+                                            website_record_answer  (dated, hash-chained)
+                                            "1 open, 3 refused. Ask Curragower?"
+
+ "Ask Curragower to add me"     ──▶  curragower_desk ─▶ request_place: opens the practice's own
+                                      window. You type your name there; the chat gets a reference.
+```
+
+- **8 sites on 8 origins**: the finder and 7 demo practices (4 Irish, 1 English, 1 Ontario, 1 US).
+- **Peers**: the finder lists every practice in `allowed_peers` with a closed peer policy, and the
+  runtime asks before every partner call.
+- **Site actions grounded in page code**: reads (`check_eligibility`, `list_practices`), reversible
+  writes (`set_search`, `record_answer`) and irreversible actions (`request_registration`,
+  `clear_record`) that the visitor confirms in a dialog showing the site's own check.
+- **Fail-closed**: a refusal returns the site's reason and changes nothing. Personal details never
+  reach a partner request or agent-visible state.
+- **Two agents per site**: a front agent and a specialist that owns the irreversible action.
+
+## Four countries, one model
+
+![Country guide](docs/screenshots/08-countries.png)
+
+| Country | Patient types | When nobody will take you |
+| --- | --- | --- |
+| Ireland | Private, medical card, GP visit card | After 3 refusals, the HSE GP Assignment route (card holders) |
+| England | NHS in-area, out-of-area, temporary | A written reason within 14 days, then your Integrated Care Board |
+| Ontario | OHIP | Health Care Connect |
+| United States | Insurance network, Medicare, Medicaid, self-pay | Health centers with sliding fees (HRSA Find a Health Center) |
 
 ## For practices: the Practice Kit
+
+![A demo practice built with the kit](docs/screenshots/09-practice.png)
 
 ```shell
 node kit/build-practice.mjs my-practice.json \
@@ -81,40 +101,110 @@ node kit/build-practice.mjs my-practice.json \
   --out site
 ```
 
-Upload `site/` to any static host, with the headers in `site/_headers`. See [kit/README.md](kit/README.md).
+One JSON file in, a complete site out: the page, the "Can you take me?" check, the request form,
+the status file, the agent network, the bridge, `llms.txt`, an A2A agent card, schema.org
+`MedicalClinic` data and WebMCP tools. See [kit/README.md](kit/README.md) and the
+[status schema](kit/openlist-status.schema.json). The same pattern fits any local service
+with limited places, such as childcare, dentists and home care.
+
+## Readable by every kind of agent
+
+| Layer | Where |
+| --- | --- |
+| Open agentic web | `agent-manifest.json`, `<network>.network.json`, action bridge |
+| OpenList status format | `openlist.json` on every practice, CORS-open |
+| MCP (Streamable HTTP, read-only) | `https://openlist.somarajuramprasadie.workers.dev/mcp`: `find_gp_practices`, `get_country_guide` |
+| WebMCP | Finder: `find_gp_practices`, `get_country_guide`. Practice: `get_practice_status`, `check_eligibility` |
+| llms.txt | `/llms.txt` on every site |
+| A2A agent card | `/.well-known/agent-card.json` on every site |
+| schema.org | `MedicalClinic` JSON-LD with `isAcceptingNewPatients` |
+| Deep links | `/?country=IE&type=medical_card&area=V94` fills the search and contacts nobody |
+
+## For judges: where to look
+
+| Criterion | Evidence |
+| --- | --- |
+| Technical implementation | 8 live sites pass the Stage 1 conformance check (below). Cross-origin partner calls with consent, a bridge that shares reads with everyone and the request only with the finder, a hash-chained record, an MCP server, WebMCP, and 58 automated tests. |
+| Design | One page tells the story: the problem, the search, the answers, the record and how the agents work. Plain language throughout, every figure sourced and dated, and works without a key. |
+| Potential impact | A measured problem in four countries, the route that matters when you're refused, and a kit any practice can deploy in minutes. The status format and record are reusable by any agent site. |
+| Quality of the idea | Agents ask the practices themselves, so answers come from the source, and every "no" becomes evidence. Privacy is by design: no account, no server-side data, and no names in agent traffic. |
+
+### Try it in two minutes
+
+1. Open the [finder](https://openlist.somarajuramprasadie.workers.dev/?country=IE&type=medical_card&area=V94) and click **Check practices now**. Allow the dialog.
+2. Look at **Your record**: four dated, chained lines and what they mean.
+3. In **Ask OpenList**, open AI model settings and choose **Connect with OpenRouter** (free model) or paste a key. Ask: "I have a medical card and live in V94. Who can take me?" Approve each practice's card.
+4. Say "Ask Curragower to add me". The practice's own window opens.
+5. Switch the country to the United States, choose private insurance, ZIP 02115 and plan "Aetna", and see "not in your insurance network".
+
+## Testing
+
+```shell
+node tools/build-all.mjs --env live
+node --test "tests/*.test.mjs"
+```
+
+**58 tests, all passing.** They cover:
+
+- **Rules**: every practice × patient type × area, closed beating out-of-area, missing areas
+  flagged, and US plans listed when none is given.
+- **Area codes**: Eircodes, UK postcodes with and without spaces, Canadian postal codes and ZIP+4,
+  plus wrong-country codes rejected before anyone is contacted.
+- **Misbehaving practices**: down (503), slow (8-second timeout), broken JSON, and a status file
+  that claims to be another practice. Each is reported as unreachable, never as a refusal.
+- **Record**: tampering, reordering and re-dating are detected. Corrupt storage starts fresh. A
+  practice that reopens no longer counts as a refusal. Advice is checked for each country.
+- **Requests**: duplicate requests, bad contacts and unlisted patient types are refused, and HTML
+  in practice data is escaped.
+- **Each site**: status, network and manifest agree; every action matches the manifest; the bridge
+  shares what it should; no secrets are published.
+- **Worker and MCP**: headers, 404s, path traversal, methods, and JSON-RPC errors (parse, unknown
+  method, invalid request, oversized body, batches, notifications).
+
+**Conformance (Stage 1 checker, scripted model):** PASS on all 8 sites.
+
+| Site | Result |
+| --- | --- |
+| openlist (finder) | PASS |
+| curragower, abbeyriver, ballinacurra, mungretgate | PASS |
+| kirkstall, danforth, riverway | PASS |
+
+**Browser runs on the live sites** covered the no-key check, declining consent, a bad Eircode, a
+lowercase Eircode with no space, UK in-area and out-of-area, US in-network and out-of-network,
+a Canadian waiting list from a deep link, a practice request, a duplicate request, and bad
+contact details.
 
 ## Run it yourself
 
-Needs Node.js 22 or newer.
+Needs Node.js 22 or newer. No npm packages.
 
 ```shell
-node tools/build-all.mjs --env live      # or --env local for 127.0.0.1/localhost addresses
-node --test "tests/*.test.mjs"           # 30 tests: rules, record chain, networks, actions, bridges
-node vendor/agentify/scripts/serve_site.mjs dist/finder --port 8080
-node tools/deploy.mjs                    # each site as its own Cloudflare Worker (needs CLOUDFLARE_API_TOKEN)
+node tools/build-all.mjs --env local --dist /tmp/openlist-local
+node tools/serve-local.mjs /tmp/openlist-local     # finder on http://127.0.0.1:8080/, practices on :8081 to :8087
+node tools/deploy.mjs                              # each site as its own Cloudflare Worker (needs CLOUDFLARE_API_TOKEN)
+CHROME=/path/to/chrome node tools/screenshots.mjs  # regenerate the screenshots from the local build
 ```
 
 ## Repository
 
 | Path | What |
 | --- | --- |
-| `data/countries.json` | Patient types, sourced figures and the refused route for IE, UK, CA, US |
+| `data/countries.json` | Patient types, sourced figures and the route when refused, for IE, UK, CA and US |
 | `data/practices/*.json` | The demo practices, in the OpenList status format |
-| `kit/` | The Practice Kit: `build-practice.mjs` and the practice site template |
-| `hub/` | The OpenList finder: page, actions, bridge, network builder |
-| `tools/` | Build-all, deploy, and the Worker that serves each site (with the MCP endpoint) |
+| `kit/` | The Practice Kit: `build-practice.mjs`, the practice site template and the status schema |
+| `hub/` | The OpenList finder: page, actions, bridge and network builder |
+| `tools/` | Build, local serve, deploy, screenshots, and the Worker that serves each site with MCP |
 | `tests/` | Node tests |
 | `vendor/agentify/` | The open agentic web browser runtime and network build tools, vendored unchanged (Apache 2.0) |
 
 ## Limits, honestly
 
-- The practices are demos. A real deployment needs real practices to publish their status,
-  which the kit makes a ten-minute job.
+- The practices are demos with made-up data, labelled on every page. A real rollout needs real
+  practices to publish their status.
 - The record proves what was saved in your browser and in what order. It isn't a signed
   statement from a practice.
-- The figures are cited on the page and in `data/countries.json`. Check the official pages
-  before relying on a rule.
-- Chat needs an AI key that allows browser calls (CORS). The no-key check works for everyone.
+- Figures are cited with dates. Check the official pages before relying on a rule.
+- Chat needs an AI provider. The no-key check works for everyone.
 
 ## License
 

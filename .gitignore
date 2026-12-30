@@ -4,3 +4,4 @@ tools/worker/wrangler.toml
 dist/
 *.log
 .DS_Store
+tools/worker/site-assets.js

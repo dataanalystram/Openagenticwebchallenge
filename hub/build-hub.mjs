@@ -252,10 +252,10 @@ class HubBuilder {
       llm_router: { base_url: "https://api.otari.ai/api/v1", mock: false, byok_router: "https://api.otari.ai/api/v1" },
       allowed_peers: [...new Set(this.directory.map((p) => new URL(p.page).origin))],
       peer_policy: { mode: "closed", deny_origins: [], note: "Calls only the GP practice sites in allowed_peers, after the visitor agrees on a card for each." },
-      agent_mcp: { protocol: "nsdeploy-agent-mcp/v1", network: NETWORK, front_man: NETWORK, available: false, reason: "This is a static bundle; a public MCP facade requires an application host." },
+      agent_mcp: { protocol: "openlist-agent-mcp/v1", network: NETWORK, front_man: NETWORK, available: false, reason: "This is a static bundle; a public MCP facade requires an application host." },
       theme: { primary: "#0f4c4a" },
       linking: {
-        protocol: "nsdeploy-link/v1",
+        protocol: "openlist-link/v1",
         exports: [{ network: NETWORK, front_man: NETWORK, aliases: [NETWORK], url: NETWORK }],
         imports: [],
         link_updates: { mode: "browser-local" },

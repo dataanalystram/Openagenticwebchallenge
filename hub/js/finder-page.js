@@ -305,7 +305,8 @@ export class FinderPage {
     this.setNotice(`Reading ${practices.length} status file${practices.length === 1 ? "" : "s"}…`);
     const results = await Promise.all(practices.map((p) => this.checkOne(p, search)));
     this.lastResults = results;
-    this.renderResults(results);
+    const rank = { can_register: 0, waitlist: 1 };
+    this.renderResults([...results].sort((a, b) => (rank[a.decision] ?? 2) - (rank[b.decision] ?? 2)));
     for (const result of results) {
       await this.record.add({
         practiceId: result.id,

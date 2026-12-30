@@ -284,10 +284,10 @@ export class PracticeBuilder {
       llm_router: { base_url: "https://api.otari.ai/api/v1", mock: false, byok_router: "https://api.otari.ai/api/v1" },
       allowed_peers: [],
       peer_policy: { mode: "closed", deny_origins: [], note: "Calls no other sites. Other sites may run this network and use the reads its bridge shares." },
-      agent_mcp: { protocol: "nsdeploy-agent-mcp/v1", network: this.network, front_man: this.network, available: false, reason: "This is a static bundle; a public MCP facade requires an application host." },
+      agent_mcp: { protocol: "openlist-agent-mcp/v1", network: this.network, front_man: this.network, available: false, reason: "This is a static bundle; a public MCP facade requires an application host." },
       theme: { primary: p.theme },
       linking: {
-        protocol: "nsdeploy-link/v1",
+        protocol: "openlist-link/v1",
         exports: [{ network: this.network, front_man: this.network, aliases: [this.network], url: this.network }],
         imports: [],
         link_updates: { mode: "browser-local" },
@@ -525,7 +525,7 @@ export class PracticeBuilder {
    * :return: _headers text.
    */
   static headers(extraCors) {
-    const cors = ["/agent-manifest.json", "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json", ...extraCors];
+    const cors = ["/agent-manifest.json", "/links.json", "/agent-mcp.json", "/.well-known/openlist.json", "/.well-known/openlist-agent.json", ...extraCors];
     return [
       ...cors.flatMap((file) => [file, "  Access-Control-Allow-Origin: *", "  Cache-Control: public, max-age=300"]),
       "/runtime/sandbox-worker.js",
