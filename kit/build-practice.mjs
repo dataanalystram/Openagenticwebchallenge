@@ -400,8 +400,8 @@ export class PracticeBuilder {
     const rows = status.patient_types.map((t) => {
       const offer = p.accepting[t.id];
       const wait = offer.status === "open" && Number.isInteger(offer.first_appointment_days)
-        ? `First appointment in about ${offer.first_appointment_days} days`
-        : offer.status === "waitlist" && Number.isInteger(offer.wait_weeks) ? `Wait about ${offer.wait_weeks} weeks` : "";
+        ? `First appointment in about ${offer.first_appointment_days} days.`
+        : offer.status === "waitlist" && Number.isInteger(offer.wait_weeks) ? `Wait about ${offer.wait_weeks} weeks.` : "";
       const label = { open: "Taking new patients", waitlist: "Waiting list open", closed: "Not taking new patients" }[offer.status];
       return `<tr><th scope="row">${esc(t.label)}</th><td><span class="chip ${offer.status}">${label}</span><div class="muted">${esc(offer.note)} ${esc(wait)}</div></td></tr>`;
     }).join("\n            ");

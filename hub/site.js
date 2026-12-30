@@ -22,7 +22,7 @@ export class AssistantMount {
   static DIALOGS = {
     clear_record: {
       title: "Delete your record?",
-      sentence: "This deletes every answer saved in your OpenList record on this browser. It cannot be undone.",
+      sentence: "This deletes every answer saved in your OpenList record on this browser, and clears the search on this page. It cannot be undone.",
       confirm: "Delete my record",
       decline: "Keep my record",
     },
@@ -208,10 +208,7 @@ export class AssistantMount {
   static reviewDetails(action, args) {
     if (action === "clear_record") {
       const review = App.page.reviewClear();
-      if (!review.ok) {
-        return { refusal: review.reason };
-      }
-      return { "Lines to delete": review.entries };
+      return { "Record lines to delete": review.entries, "Also cleared": "the search and results on this page" };
     }
     return {};
   }

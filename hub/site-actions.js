@@ -149,7 +149,7 @@ class SiteActions {
   static clearRecordAction() {
     return {
       name: "clear_record",
-      description: "Call it only when the visitor asks to delete their record. Deletes every line of the record from this browser. It cannot be undone. The browser asks the visitor to confirm. Returns how many lines were removed, or ok false when the record is already empty.",
+      description: "Call it only when the visitor asks to delete their record. Deletes every line of the record and clears the page's search, in this browser. It cannot be undone. The browser asks the visitor to confirm. Returns how many lines were removed.",
       effect: "irreversible",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.clearRecord(),

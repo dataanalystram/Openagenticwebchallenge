@@ -377,7 +377,7 @@ class HubBuilder {
     <a class="logo" href="./">${HubBuilder.logo(true)}<span>OpenList</span></a>
     <nav aria-label="Main"><a href="#search">Find a GP</a><a href="#record">Your record</a><a href="#countries">Four countries</a><a href="#kit">For practices</a><a href="#for-agents">For agents</a></nav>
   </div></header>
-  <section class="hero"><div class="wrap">
+  <section class="hero"><div class="wrap"><div>
     <h1>Find a GP who will actually take you.</h1>
     <p>OpenList asks GP practices directly, on their own websites, whether they can take someone like you. You approve each one first. Every answer is saved, with its date, in a record that only you hold. There's no central database and no account.</p>
     <div class="proof">
@@ -385,6 +385,15 @@ class HubBuilder {
       <div><strong>5.9 million</strong><span>adults in Canada have no regular primary care</span></div>
       <div><strong>102 million</strong><span>people in the US live in primary care shortage areas</span></div>
     </div>
+  </div>
+  <aside class="hero-aside" aria-label="Example answers">
+    <span class="label">Example: medical card, Limerick V94</span>
+    <div class="mini"><b>Curragower Family Practice</b><span class="chip can_register">Can take you</span></div>
+    <div class="mini"><b>Abbey River Medical Centre</b><span class="chip closed">Full</span></div>
+    <div class="mini"><b>Ballinacurra Road Surgery</b><span class="chip closed">Full</span></div>
+    <div class="mini"><b>Mungret Gate Health</b><span class="chip closed">Full</span></div>
+    <span class="foot">Each answer came from the practice's own agent, and each is saved with its date.</span>
+  </aside>
   </div></section>
   <main class="wrap">
     <section class="search" id="search" aria-labelledby="search-heading">

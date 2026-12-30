@@ -18,6 +18,7 @@
   background: var(--paper);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; line-height: 1.55; }
 a { color: var(--brand); }
 .demo-banner { background: #1d1d1b; color: #f4f1ea; text-align: center; font-size: 14px; padding: 8px 16px; }

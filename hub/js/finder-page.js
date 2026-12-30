@@ -340,27 +340,29 @@ export class FinderPage {
   }
 
   /**
-   * The read-only check before clearing the record.
+   * The read-only check before clearing: what would be deleted.
    *
    * :return: {ok, entries}.
    */
   reviewClear() {
-    return { ok: this.record.entries.length > 0, entries: this.record.entries.length, reason: this.record.entries.length ? "" : "The record is already empty." };
+    return { ok: true, entries: this.record.entries.length };
   }
 
   /**
-   * Delete the whole record from this browser. It cannot be undone.
+   * Delete the whole record and the saved search from this browser. It cannot be undone.
    *
-   * :return: {ok, removed} or {ok: false, reason}.
+   * :return: {ok, removed}.
    */
   clearRecord() {
-    const review = this.reviewClear();
-    if (!review.ok) {
-      return { ok: false, reason: review.reason };
-    }
     const removed = this.record.clear();
+    this.lastResults = [];
+    const area = this.doc?.querySelector("#search-area");
+    if (area) {
+      area.value = "";
+    }
+    this.doc?.querySelector("#results")?.replaceChildren();
     this.renderRecord();
-    return { ok: true, removed: removed };
+    return { ok: true, removed: removed, note: "The record and the search on this page are cleared." };
   }
 
   /**
