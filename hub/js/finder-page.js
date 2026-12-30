@@ -49,6 +49,12 @@ export class FinderPage {
     });
     this.doc?.querySelector("#search-country")?.addEventListener("change", () => {
       this.readForm();
+      const area = this.doc?.querySelector("#search-area");
+      const pattern = new RegExp(COUNTRIES[this.search.country].area_pattern);
+      if (area && area.value && !pattern.test(OpenListRules.routingKey(this.search.country, area.value))) {
+        area.value = "";
+        this.search.area = "";
+      }
       this.renderPatientTypes();
       this.showCountry(this.search.country);
     });
@@ -247,7 +253,7 @@ export class FinderPage {
   async checkStatusFiles() {
     const search = { ...this.search };
     const practices = DIRECTORY.filter((p) => p.country === search.country);
-    this.setNotice(`Reading ${practices.length} practices' status files…`);
+    this.setNotice(`Reading ${practices.length} status file${practices.length === 1 ? "" : "s"}…`);
     const results = await Promise.all(practices.map((p) => this.checkOne(p, search)));
     this.lastResults = results;
     this.renderResults(results);
@@ -264,7 +270,7 @@ export class FinderPage {
       });
     }
     this.renderRecord();
-    this.setNotice(`Checked ${results.length} practices. Each answer is in your record below.`);
+    this.setNotice(`Checked ${results.length} practice${results.length === 1 ? "" : "s"}. Each answer is in your record below.`);
     return results;
   }
 
@@ -449,7 +455,7 @@ export class FinderPage {
         String(entry.n),
         new Date(entry.at).toLocaleString(),
         entry.practiceName,
-        entry.patientType,
+        COUNTRIES[entry.country]?.patient_types.find((t) => t.id === entry.patientType)?.label || entry.patientType,
         DECISION_WORDS[entry.outcome] || entry.outcome,
         entry.via,
         entry.hash.slice(0, 12),
