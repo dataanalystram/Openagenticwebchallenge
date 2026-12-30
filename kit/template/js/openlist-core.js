@@ -38,14 +38,44 @@ export class OpenListRules {
    * :return: The routing key, such as "V94", "LS5", "M4J" or "021".
    */
   static routingKey(country, area) {
-    const clean = OpenListRules.normaliseArea(area);
+    if (typeof area !== "string") {
+      return "";
+    }
+    const raw = area.trim().toUpperCase();
+    const compact = raw.replace(/[^A-Z0-9]/g, "");
     if (country === "IE" || country === "CA") {
-      return clean.slice(0, 3);
+      return compact.slice(0, 3);
     }
     if (country === "US") {
-      return clean.replace(/[^0-9]/g, "").slice(0, 3);
+      return raw.replace(/[^0-9]/g, "").slice(0, 3);
     }
-    return clean;
+    if (country === "UK") {
+      // The outward code: the part before the space, or all but the last 3 characters.
+      const first = raw.split(/\s+/)[0].replace(/[^A-Z0-9]/g, "");
+      if (/\s/.test(raw) || first.length <= 4) {
+        return first.slice(0, 4);
+      }
+      return compact.slice(0, -3).slice(0, 4);
+    }
+    return OpenListRules.normaliseArea(area);
+  }
+
+  /**
+   * Whether an area code looks right for a country.
+   *
+   * :param country: "IE", "UK", "CA" or "US".
+   * :param area: The visitor's area code.
+   * :return: true when its routing key has the country's shape.
+   */
+  static validArea(country, area) {
+    const key = OpenListRules.routingKey(country, area);
+    const shapes = {
+      IE: /^[A-Z][0-9][0-9W]$/,
+      UK: /^[A-Z]{1,2}[0-9][0-9A-Z]?$/,
+      CA: /^[A-Z][0-9][A-Z]$/,
+      US: /^[0-9]{3}$/,
+    };
+    return Boolean(shapes[country]?.test(key));
   }
 
   /**
@@ -74,15 +104,23 @@ export class OpenListRules {
         return OpenListRules.result("out_of_network", offer.status, `${practice.name} is not in the ${request.plan} network.`, "Check your plan's directory, or a health center with a sliding-fee scale.");
       }
     }
+    const notes = [];
+    if (!key) {
+      notes.push(`Area not checked: this practice serves ${(practice.areas || []).join(", ")}.`);
+    }
+    if (patientType === "private_insurance" && !request.plan && (practice.insurance_networks || []).length) {
+      notes.push(`Plans accepted: ${practice.insurance_networks.join(", ")}.`);
+    }
+    const reasonWith = (text) => [text, ...notes].filter(Boolean).join(" ");
     if (offer.status === "open") {
       return {
-        ...OpenListRules.result("can_register", "open", offer.note, "Ask to register. The practice confirms by phone or email."),
+        ...OpenListRules.result("can_register", "open", reasonWith(offer.note), "Ask to register. The practice confirms by phone or email."),
         firstAppointmentDays: Number.isInteger(offer.first_appointment_days) ? offer.first_appointment_days : null,
       };
     }
     if (offer.status === "waitlist") {
       return {
-        ...OpenListRules.result("waitlist", "waitlist", offer.note, "Join the waiting list. The practice contacts you when a place opens."),
+        ...OpenListRules.result("waitlist", "waitlist", reasonWith(offer.note), "Join the waiting list. The practice contacts you when a place opens."),
         waitWeeks: Number.isInteger(offer.wait_weeks) ? offer.wait_weeks : null,
       };
     }

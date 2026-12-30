@@ -458,7 +458,7 @@ export class PracticeBuilder {
       <h2 id="check-heading">Can you take me?</h2>
       <form id="check-form" class="stack">
         <div><label for="check-type">I am a</label><select id="check-type">${options}</select></div>
-        <div><label for="check-area">${esc(this.country.area_label)} where I live</label><input id="check-area" autocomplete="postal-code" placeholder="${esc(this.country.area_example)}" required></div>
+        <div><label for="check-area">${esc(this.country.area_label)} where I live</label><span class="muted"> Only the first part is used.</span><input id="check-area" autocomplete="postal-code" placeholder="${esc(this.country.area_example)}" required></div>
         ${planField}
         <button type="submit">Check</button>
       </form>

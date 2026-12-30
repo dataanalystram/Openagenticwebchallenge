@@ -375,15 +375,15 @@ class HubBuilder {
   <div class="demo-note">Hackathon demo. Every practice here is made up, so no request reaches a real doctor.</div>
   <header class="top"><div class="wrap">
     <a class="logo" href="./">${HubBuilder.logo(true)}<span>OpenList</span></a>
-    <nav aria-label="Main"><a href="#search">Find a GP</a><a href="#record">Your record</a><a href="#countries">Four countries</a><a href="#kit">For practices</a><a href="#for-agents">For agents</a></nav>
+    <nav aria-label="Main"><a href="#search">Find a GP</a><a href="#problem">The problem</a><a href="#how">How agents work</a><a href="#record">Your record</a><a href="#countries">Four countries</a><a href="#kit">For practices</a><a href="#for-agents">For agents</a></nav>
   </div></header>
   <section class="hero"><div class="wrap"><div>
     <h1>Find a GP who will actually take you.</h1>
     <p>OpenList asks GP practices directly, on their own websites, whether they can take someone like you. You approve each one first. Every answer is saved, with its date, in a record that only you hold. There's no central database and no account.</p>
     <div class="proof">
-      <div><strong>3 in 4</strong><span>Irish GPs were not taking new medical card patients (ICGP)</span></div>
-      <div><strong>5.9 million</strong><span>adults in Canada have no regular primary care</span></div>
-      <div><strong>102 million</strong><span>people in the US live in primary care shortage areas</span></div>
+      <div><strong>3 in 4</strong> <span>Irish GPs were not taking new medical card patients (ICGP)</span></div>
+      <div><strong>5.9 million</strong> <span>adults in Canada have no regular primary care</span></div>
+      <div><strong>102 million</strong> <span>people in the US live in primary care shortage areas</span></div>
     </div>
   </div>
   <aside class="hero-aside" aria-label="Example answers">
@@ -415,6 +415,58 @@ class HubBuilder {
       </div>
     </section>
 
+    <section class="block" id="problem" aria-labelledby="problem-heading">
+      <h2 id="problem-heading">The problem we solve</h2>
+      <p class="intro">Finding a GP who is taking new patients means phoning practice after practice, with nothing written down. When every one says no, the official route needs evidence you never kept.</p>
+      <div class="compare">
+        <div class="card before">
+          <h3>Today</h3>
+          <ul>
+            <li>You phone practice after practice during working hours. Most say "we're full", and some never answer.</li>
+            <li>Practice websites are out of date, or say nothing about new patients.</li>
+            <li>Directories list practices, not whether they are taking people like you.</li>
+            <li>Nobody records who said no or when, so you can't prove three refusals to the HSE.</li>
+            <li>Every practice gets the same calls over and over, from the same worried people.</li>
+          </ul>
+        </div>
+        <div class="card after">
+          <h3>With OpenList</h3>
+          <ul>
+            <li>One question asks every nearby practice at once, and you approve each one.</li>
+            <li>Practices answer from their own live status, with their own rules: open, waiting list or full, and how long.</li>
+            <li>It knows each country's patient types: medical card, NHS, OHIP, Medicaid or an insurance plan.</li>
+            <li>Every answer is dated and tamper-evident, ready for the official route.</li>
+            <li>Practices update one file instead of answering the same phone call over and over.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="who">
+        <div><strong>Patients</strong> <span>An answer in minutes instead of days, plus proof when nobody can help.</span></div>
+        <div><strong>Practices</strong> <span>Fewer calls. They publish once and stay in control of their own rules.</span></div>
+        <div><strong>Health services</strong> <span>Dated refusal records can make GP assignment quicker to check.</span></div>
+        <div><strong>Any agent</strong> <span>An open format and open networks that any agent can call, with no platform lock-in.</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How the agents work</h2>
+      <p class="intro">Three kinds of agent, each on its own website, all running in your browser on your own AI key. No OpenList server sees your data: the sites are static files, and the agents run in your tab.</p>
+      <div class="lanes" role="img" aria-label="Diagram: you, the OpenList agent and each practice's agent, and what passes between them">
+        <div class="lane"><span class="lane-tag">You</span><strong>Your browser</strong><span>Holds your key, your search and your record. Nothing leaves without your OK.</span></div>
+        <div class="lane"><span class="lane-tag">the OpenList site</span><strong>OpenList agent</strong><span>Knows the directory and each country's rules. It writes one short question per practice.</span></div>
+        <div class="lane"><span class="lane-tag">each practice's own site</span><strong>Practice agents</strong><span>Each practice runs its own front desk agent and answers with its own rules.</span></div>
+      </div>
+      <ol class="flow">
+        <li><b>You ask.</b> "I have a medical card and live in V94. Who can take me?"</li>
+        <li><b>OpenList plans.</b> It reads the directory and picks the practices that serve V94.</li>
+        <li><b>You approve.</b> A card names each practice and shows the exact question: "Can you take a medical_card patient in V94?" Your name is never in it.</li>
+        <li><b>The practice answers.</b> Its agent loads from its own site and checks eligibility with the practice's own code, through its action bridge. It replies: open, waiting list or full, with the wait.</li>
+        <li><b>OpenList records.</b> Each answer goes into your record, dated and chained to the one before. It then tells you what that means: "3 refusals: the HSE can assign you a GP."</li>
+        <li><b>You join, on their site.</b> "Ask Curragower to add me" opens the practice's own window. You type your details there, and the chat only gets a reference.</li>
+      </ol>
+      <p class="muted">Other agents can join in too. Any agent site can call the OpenList network or a practice's network. MCP clients can use <code>/mcp</code>, and browser agents can use the page's WebMCP tools.</p>
+    </section>
+
     <section class="block" id="record" aria-labelledby="record-heading">
       <h2 id="record-heading">Your record</h2>
       <p class="intro">Every answer is saved here with its date and a fingerprint that links it to the one before, so nobody can quietly change or remove a line. It stays in this browser. In Ireland, three refusals is what medical card and GP visit card holders need before the HSE can assign them a GP.</p>
@@ -434,7 +486,7 @@ class HubBuilder {
     <section id="assistant" class="assistant block card" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask OpenList</h2>
       <p>Tell it your country, what kind of patient you are and your area. It asks each practice's own assistant, showing you a card for each one first, then records every answer. If a practice can take you, it can ask that practice to add you. You type your details on the practice's own site, never here.</p>
-      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. Each practice's assistant runs here, in your browser, on your key, and gets only the short question shown on its card.</p>
+      <p class="assistant-note">No key? Open AI model settings and choose Connect with OpenRouter, which uses a free model. Your messages and this page's data go to the AI provider you choose. Each practice's assistant runs here, in your browser, on your key, and gets only the short question shown on its card.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
@@ -453,15 +505,6 @@ class HubBuilder {
       ${panels}
     </section>
 
-    <section class="block" id="how" aria-labelledby="how-heading">
-      <h2 id="how-heading">How it works</h2>
-      <div class="steps">
-        <div class="card"><h3>Each practice publishes</h3><p>A small status file and its own assistant, on its own website. It decides who it can take, so there's no platform in the middle.</p></div>
-        <div class="card"><h3>You approve each contact</h3><p>OpenList asks each practice's assistant one short question. You see a card naming the practice before anything is sent. Your name never leaves this page.</p></div>
-        <div class="card"><h3>Answers become proof</h3><p>Each answer is dated and chained into your record. If nobody can take you, you get the official route for your country, with your evidence ready.</p></div>
-        <div class="card"><h3>You join on their site</h3><p>When a practice can take you, its own window opens. You check the request and type your details there, never in the chat.</p></div>
-      </div>
-    </section>
 
     <section class="block" id="kit" aria-labelledby="kit-heading">
       <h2 id="kit-heading">For practices: the OpenList Practice Kit</h2>

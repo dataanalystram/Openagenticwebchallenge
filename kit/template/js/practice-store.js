@@ -154,8 +154,8 @@ export class PracticeStore {
     if (!PracticeStore.patientTypeIds().includes(args?.patientType)) {
       return "Pick a patient type this practice lists.";
     }
-    if (!OpenListRules.routingKey(PRACTICE.country, args?.area || "")) {
-      return "Give the area code where you live, so the practice can check its area.";
+    if (!OpenListRules.validArea(PRACTICE.country, args?.area || "")) {
+      return `Give the area code where you live (such as ${PRACTICE.areas[0]}), so the practice can check its area.`;
     }
     const check = this.check(args);
     if (!OpenListRules.canRequest(check.decision)) {
@@ -231,6 +231,11 @@ export class PracticeStore {
       return { ok: false, reason: Object.values(errors).join(" ") };
     }
     const check = this.check(args);
+    const contact = String(details.contact).trim().toLowerCase();
+    const earlier = this.requests.find((r) => r.patientType === args.patientType && String(r.contact || "").toLowerCase() === contact);
+    if (earlier) {
+      return { ok: false, reason: `This device already sent a request for that contact (${earlier.reference}). The practice will be in touch, so there's no need to ask again.` };
+    }
     const kind = check.decision === "can_register" ? "registration request" : "waiting list place";
     const reference = `${PRACTICE.id.slice(0, 3).toUpperCase()}-${PracticeStore.code()}`;
     this.requests.push({
@@ -248,7 +253,7 @@ export class PracticeStore {
       ok: true,
       reference: reference,
       kind: kind,
-      summary: `${kind[0].toUpperCase()}${kind.slice(1)} at ${PRACTICE.name} for a ${check.patientTypeLabel} patient in ${check.area}.`,
+      summary: `${kind[0].toUpperCase()}${kind.slice(1)} at ${PRACTICE.name}. Patient type: ${check.patientTypeLabel}. Area: ${check.area}.`,
       demo: true,
     };
   }

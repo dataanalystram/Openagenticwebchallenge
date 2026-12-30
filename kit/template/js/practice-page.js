@@ -221,7 +221,7 @@ export class PracticePage {
     list.replaceChildren();
     for (const request of this.store.state().requestsOnThisDevice) {
       const item = this.doc.createElement("li");
-      item.textContent = `${request.reference}: ${request.kind}, ${PracticeStore.label(request.patientType)}, ${new Date(request.at).toLocaleString()}`;
+      item.textContent = `${request.reference}: ${request.kind}, ${PracticeStore.label(request.patientType)}, ${new Date(request.at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}`;
       list.append(item);
     }
     const empty = this.doc?.querySelector("#my-requests-empty");

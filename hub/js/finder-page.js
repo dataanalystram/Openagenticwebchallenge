@@ -34,6 +34,7 @@ export class FinderPage {
     this.record = record;
     this.fetcher = fetcher;
     this.lastResults = [];
+    this.busy = false;
     this.search = { country: "IE", patientType: "medical_card", area: "", plan: "" };
   }
 
@@ -50,11 +51,13 @@ export class FinderPage {
     this.doc?.querySelector("#search-country")?.addEventListener("change", () => {
       this.readForm();
       const area = this.doc?.querySelector("#search-area");
-      const pattern = new RegExp(COUNTRIES[this.search.country].area_pattern);
-      if (area && area.value && !pattern.test(OpenListRules.routingKey(this.search.country, area.value))) {
+      if (area) {
         area.value = "";
-        this.search.area = "";
       }
+      this.search.area = "";
+      this.lastResults = [];
+      this.doc?.querySelector("#results")?.replaceChildren();
+      this.setNotice("");
       this.renderPatientTypes();
       this.showCountry(this.search.country);
     });
@@ -75,8 +78,29 @@ export class FinderPage {
       }
     });
     this.renderPatientTypes();
+    this.applyLink(globalThis.location?.search || "");
     this.showCountry(this.search.country);
     this.renderRecord();
+  }
+
+  /**
+   * Fill the search from a shared link, such as ?country=IE&type=medical_card&area=V94.
+   * It only fills the form: nothing is contacted until the visitor asks.
+   *
+   * :param query: The page's query string.
+   * :return: The search, or null when the link names no valid search.
+   */
+  applyLink(query) {
+    const params = new URLSearchParams(query);
+    const country = (params.get("country") || "").toUpperCase();
+    if (!COUNTRIES[country]) {
+      return null;
+    }
+    const types = COUNTRIES[country].patient_types;
+    const type = types.some((t) => t.id === params.get("type")) ? params.get("type") : types[0].id;
+    const area = OpenListRules.normaliseArea(params.get("area") || "");
+    const result = this.setSearch({ country, patientType: type, area, plan: (params.get("plan") || "").slice(0, 80) });
+    return result.ok ? result.search : null;
   }
 
   /**
@@ -168,6 +192,9 @@ export class FinderPage {
     if (!country.patient_types.some((t) => t.id === args.patientType)) {
       return { ok: false, reason: `In ${country.name} the patient types are ${country.patient_types.map((t) => t.id).join(", ")}.` };
     }
+    if (args.area && !OpenListRules.validArea(args.country, args.area)) {
+      return { ok: false, reason: `That doesn't look like a valid ${country.area_label} for ${country.name}. Example: ${country.area_example}.` };
+    }
     const set = (selector, value) => {
       const control = this.doc?.querySelector(selector);
       if (control) {
@@ -211,6 +238,14 @@ export class FinderPage {
    * :return: A promise of the results, or null when the visitor said no.
    */
   async checkWithConsent() {
+    if (this.busy) {
+      return null;
+    }
+    if (!OpenListRules.validArea(this.search.country, this.search.area)) {
+      const country = COUNTRIES[this.search.country];
+      this.setNotice(`That doesn't look like a valid ${country.area_label} for ${country.name} (for example ${country.area_example}). Check it and try again.`);
+      return null;
+    }
     const practices = DIRECTORY.filter((p) => p.country === this.search.country);
     const hosts = practices.map((p) => new URL(p.status_file).host);
     const allowed = await this.confirmContact(hosts);
@@ -251,6 +286,20 @@ export class FinderPage {
    * :return: A promise of the results.
    */
   async checkStatusFiles() {
+    this.busy = true;
+    try {
+      return await this.runCheck();
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  /**
+   * The check itself.
+   *
+   * :return: A promise of the results.
+   */
+  async runCheck() {
     const search = { ...this.search };
     const practices = DIRECTORY.filter((p) => p.country === search.country);
     this.setNotice(`Reading ${practices.length} status file${practices.length === 1 ? "" : "s"}…`);
@@ -284,7 +333,16 @@ export class FinderPage {
   async checkOne(practice, search) {
     const base = { id: practice.id, name: practice.name, city: practice.city, page: practice.page, origin: new URL(practice.status_file).origin };
     try {
-      const response = await this.fetcher(practice.status_file, { credentials: "omit", cache: "no-store" });
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+      let response;
+      try {
+        response = await this.fetcher(practice.status_file, { credentials: "omit", cache: "no-store", signal: controller?.signal });
+      } finally {
+        if (timer) {
+          clearTimeout(timer);
+        }
+      }
       if (!response.ok) {
         throw new Error(`answered ${response.status}`);
       }
@@ -294,10 +352,14 @@ export class FinderPage {
       if (problems.length) {
         throw new Error(`status file is not valid: ${problems[0]}`);
       }
+      if (data.id !== practice.id || data.country !== practice.country) {
+        throw new Error("status file belongs to a different practice");
+      }
       const decision = OpenListRules.decide(data, { patientType: search.patientType, area: search.area, plan: search.plan || undefined });
       return { ...base, ...decision, updated: data.updated, fileHash: await AnswerChain.sha256(text) };
     } catch (error) {
-      return { ...base, decision: "unreachable", status: "", reason: `Could not read its status file (${error.message}).`, nextStep: "Try its page, or ask again later.", updated: "", fileHash: "" };
+      const why = error?.name === "AbortError" ? "no answer within 8 seconds" : error.message;
+      return { ...base, decision: "unreachable", status: "", reason: `Could not read its status file (${why}).`, nextStep: "Try its page, or ask again later.", updated: "", fileHash: "" };
     }
   }
 
@@ -453,7 +515,7 @@ export class FinderPage {
       const row = this.doc.createElement("tr");
       const cells = [
         String(entry.n),
-        new Date(entry.at).toLocaleString(),
+        new Date(entry.at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }),
         entry.practiceName,
         COUNTRIES[entry.country]?.patient_types.find((t) => t.id === entry.patientType)?.label || entry.patientType,
         DECISION_WORDS[entry.outcome] || entry.outcome,
