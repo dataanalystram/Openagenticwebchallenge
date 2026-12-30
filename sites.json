@@ -22,5 +22,17 @@
       "danforth": "http://localhost:8086/",
       "riverway": "http://localhost:8087/"
     }
+  },
+  "pages": {
+    "finder": "https://dataanalystram.github.io/Openagenticwebchallenge/",
+    "practices": {
+      "curragower": "https://openlist-curragower.somarajuramprasadie.workers.dev/",
+      "abbeyriver": "https://openlist-abbeyriver.somarajuramprasadie.workers.dev/",
+      "ballinacurra": "https://openlist-ballinacurra.somarajuramprasadie.workers.dev/",
+      "mungretgate": "https://openlist-mungretgate.somarajuramprasadie.workers.dev/",
+      "kirkstall": "https://openlist-kirkstall.somarajuramprasadie.workers.dev/",
+      "danforth": "https://openlist-danforth.somarajuramprasadie.workers.dev/",
+      "riverway": "https://openlist-riverway.somarajuramprasadie.workers.dev/"
+    }
   }
 }

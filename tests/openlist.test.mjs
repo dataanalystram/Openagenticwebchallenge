@@ -9,7 +9,8 @@ import { AnswerChain, OpenListRules } from "../kit/template/js/openlist-core.js"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
-const SITES = JSON.parse(await readFile(path.join(ROOT, "sites.json"), "utf8")).live;
+const ALL_SITES = JSON.parse(await readFile(path.join(ROOT, "sites.json"), "utf8"));
+const SITES = ALL_SITES.live;
 const PRACTICE_IDS = (await readdir(path.join(ROOT, "data", "practices"))).filter((n) => n.endsWith(".json")).map((n) => n.replace(/\.json$/, "")).sort();
 const { AgentNetwork, validateNetwork } = await import(pathToFileURL(path.join(ROOT, "vendor", "agentify", "runtime", "kernel.js")).href);
 
@@ -122,7 +123,8 @@ for (const id of PRACTICE_IDS) {
     }
     assert.equal(page.get("request_registration").effect, "irreversible");
     assert.equal(bridge.get("request_place").effect, "irreversible");
-    assert.deepEqual(bridge.get("request_place").callerOrigins, [new URL(SITES.finder).origin]);
+    // Only the finder and its GitHub Pages copy may ask a practice to open its request window.
+    assert.deepEqual(bridge.get("request_place").callerOrigins, [new URL(SITES.finder).origin, new URL(ALL_SITES.pages.finder).origin]);
     assert.deepEqual(bridge.get("get_practice_state").callerOrigins, ["*"]);
     assert.ok(bridge.get("request_place").confirmsInWindow);
     for (const definition of bridge.values()) {

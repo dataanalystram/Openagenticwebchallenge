@@ -34,11 +34,15 @@ class HubBuilder {
    * :param practices: The practices' data files.
    * :param sites: {finder, practices: {id: base}}.
    * :param out: The output folder.
+   * :param extras: {mcpUrl, primary}: the MCP endpoint, and the main finder's address when
+   *     this build is a copy of it (such as the GitHub Pages copy).
    */
-  constructor(countries, practices, sites, out) {
+  constructor(countries, practices, sites, out, extras = {}) {
     this.countries = countries;
     this.practices = practices;
     this.base = sites.finder;
+    this.mcpUrl = extras.mcpUrl || `${sites.finder}mcp`;
+    this.primary = extras.primary && extras.primary !== sites.finder ? extras.primary : null;
     this.out = out;
     this.directory = practices.map((p) => {
       const base = sites.practices[p.id];
@@ -89,6 +93,8 @@ class HubBuilder {
     await this.write(".well-known/agent-card.json", `${JSON.stringify(this.agentCard(), null, 2)}\n`);
     await this.write("favicon.svg", HubBuilder.logo());
     await this.write("robots.txt", "User-agent: *\nAllow: /\n");
+    // GitHub Pages runs Jekyll unless told not to, and Jekyll drops the .well-known folder.
+    await this.write(".nojekyll", "");
     await this.write("_headers", PracticeBuilder.headers([`/${NETWORK}.network.json`, "/directory.json", "/countries.json", "/llms.txt", "/.well-known/agent-card.json"]));
     execFileSync(process.execPath, [path.join(VENDOR, "scripts", "build_network.mjs"), path.join(this.out, `${NETWORK}.hocon`), "--manifest", path.join(this.out, "agent-manifest.json")], { stdio: "inherit" });
   }
@@ -291,6 +297,7 @@ class HubBuilder {
       `- [Country guides](${this.base}countries.json): patient types, sourced figures and the route when refused (CORS JSON).`,
       `- [Agent card](${this.base}.well-known/agent-card.json)`,
       "- WebMCP tools on the page, when the browser supports WebMCP: find_gp_practices, get_country_guide.",
+      `- MCP server (Streamable HTTP, read only): ${this.mcpUrl}`,
       "- Other agent sites may call the OpenList network; its bridge shares list_practices and get_country_guide with every site.",
       "",
       "## For practices",
@@ -372,7 +379,7 @@ class HubBuilder {
 </head>
 <body>
   <a class="skip" href="#search">Skip to the search</a>
-  <div class="demo-note">Hackathon demo. Every practice here is made up, so no request reaches a real doctor.</div>
+  <div class="demo-note">Hackathon demo. Every practice here is made up, so no request reaches a real doctor.${this.primary ? ` This copy is hosted on GitHub Pages; the main site is <a href="${esc(this.primary)}">here</a>.` : ""}</div>
   <header class="top"><div class="wrap">
     <a class="logo" href="./">${HubBuilder.logo(true)}<span>OpenList</span></a>
     <nav aria-label="Main"><a href="#search">Find a GP</a><a href="#problem">The problem</a><a href="#how">How agents work</a><a href="#record">Your record</a><a href="#countries">Four countries</a><a href="#kit">For practices</a><a href="#for-agents">For agents</a></nav>
@@ -464,7 +471,7 @@ class HubBuilder {
         <li><b>OpenList records.</b> Each answer goes into your record, dated and chained to the one before. It then tells you what that means: "3 refusals: the HSE can assign you a GP."</li>
         <li><b>You join, on their site.</b> "Ask Curragower to add me" opens the practice's own window. You type your details there, and the chat only gets a reference.</li>
       </ol>
-      <p class="muted">Other agents can join in too. Any agent site can call the OpenList network or a practice's network. MCP clients can use <code>/mcp</code>, and browser agents can use the page's WebMCP tools.</p>
+      <p class="muted">Other agents can join in too. Any agent site can call the OpenList network or a practice's network. MCP clients can use <code>${esc(this.mcpUrl)}</code>, and browser agents can use the page's WebMCP tools.</p>
     </section>
 
     <section class="block" id="record" aria-labelledby="record-heading">
@@ -531,6 +538,7 @@ class HubBuilder {
         <dt>Guide for language models</dt><dd><a href="llms.txt">llms.txt</a></dd>
         <dt>Agent card</dt><dd><a href=".well-known/agent-card.json">.well-known/agent-card.json</a></dd>
         <dt>WebMCP tools</dt><dd><code>find_gp_practices</code>, <code>get_country_guide</code> (read only)</dd>
+        <dt>MCP server (Streamable HTTP, read only)</dt><dd><code>${esc(this.mcpUrl)}</code>: <code>find_gp_practices</code>, <code>get_country_guide</code></dd>
         <dt>Source</dt><dd><a href="${REPO}">${REPO}</a></dd>
       </dl>
     </section>
@@ -572,14 +580,19 @@ async function main() {
   };
   const env = option("--env", "live");
   const out = option("--out", path.join(ROOT, "dist", "finder"));
-  const sites = JSON.parse(await readFile(path.join(ROOT, "sites.json"), "utf8"))[env];
+  const all = JSON.parse(await readFile(path.join(ROOT, "sites.json"), "utf8"));
+  const sites = all[env];
+  if (!sites) {
+    throw new Error(`No "${env}" addresses in sites.json`);
+  }
+  const mcpBase = env === "local" ? sites.finder : all.live.finder;
   const countries = JSON.parse(await readFile(path.join(ROOT, "data", "countries.json"), "utf8"));
   const folder = path.join(ROOT, "data", "practices");
   const practices = [];
   for (const name of (await readdir(folder)).filter((n) => n.endsWith(".json")).sort()) {
     practices.push(JSON.parse(await readFile(path.join(folder, name), "utf8")));
   }
-  await new HubBuilder(countries, practices, sites, out).build();
+  await new HubBuilder(countries, practices, sites, out, { mcpUrl: `${mcpBase}mcp`, primary: env === "pages" ? all.live.finder : null }).build();
   console.log(`Built the OpenList finder into ${out}`);
 }
 

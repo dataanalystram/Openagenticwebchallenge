@@ -1,6 +1,8 @@
 # OpenList: find a GP who will actually take you
 
-**Try it:** https://openlist.somarajuramprasadie.workers.dev/ · **Agent network:** `https://openlist.somarajuramprasadie.workers.dev/openlist_guide`
+[![Test](https://github.com/dataanalystram/Openagenticwebchallenge/actions/workflows/test.yml/badge.svg)](https://github.com/dataanalystram/Openagenticwebchallenge/actions/workflows/test.yml)
+
+**Try it:** https://openlist.somarajuramprasadie.workers.dev/ · **GitHub Pages copy:** https://dataanalystram.github.io/Openagenticwebchallenge/ · **Agent network:** `https://openlist.somarajuramprasadie.workers.dev/openlist_guide`
 
 ![OpenList home page](docs/screenshots/01-home.png)
 
@@ -161,13 +163,14 @@ node --test "tests/*.test.mjs"
 - **Worker and MCP**: headers, 404s, path traversal, methods, and JSON-RPC errors (parse, unknown
   method, invalid request, oversized body, batches, notifications).
 
-**Conformance (Stage 1 checker, scripted model):** PASS on all 8 sites.
+**Conformance (Stage 1 checker, scripted model):** PASS on all 8 sites and on the GitHub Pages copy.
 
 | Site | Result |
 | --- | --- |
 | openlist (finder) | PASS |
 | curragower, abbeyriver, ballinacurra, mungretgate | PASS |
 | kirkstall, danforth, riverway | PASS |
+| GitHub Pages copy of the finder | PASS |
 
 **Browser runs on the live sites** covered the no-key check, declining consent, a bad Eircode, a
 lowercase Eircode with no space, UK in-area and out-of-area, US in-network and out-of-network,
@@ -183,6 +186,16 @@ node tools/build-all.mjs --env local --dist /tmp/openlist-local
 node tools/serve-local.mjs /tmp/openlist-local     # finder on http://127.0.0.1:8080/, practices on :8081 to :8087
 node tools/deploy.mjs                              # each site as its own Cloudflare Worker (needs CLOUDFLARE_API_TOKEN)
 CHROME=/path/to/chrome node tools/screenshots.mjs  # regenerate the screenshots from the local build
+```
+
+### GitHub Pages copy
+
+The finder also runs from GitHub Pages, on the `gh-pages` branch. It talks to the same practice
+sites, which allow both finder addresses to open their request window. GitHub Pages can't run the
+MCP server, so the copy points MCP clients at the main site.
+
+```shell
+node hub/build-hub.mjs --env pages --out site     # then publish site/ to the gh-pages branch
 ```
 
 ## Repository
