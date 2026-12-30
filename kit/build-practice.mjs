@@ -80,7 +80,7 @@ export class PracticeBuilder {
   async build() {
     await rm(this.out, { recursive: true, force: true });
     await mkdir(this.out, { recursive: true });
-    for (const folder of ["js", "css", "bridge"]) {
+    for (const folder of ["js", "css", "bridge", "fonts"]) {
       await cp(path.join(TEMPLATE, folder), path.join(this.out, folder), { recursive: true });
     }
     for (const file of ["site-actions.js", "site.js"]) {
@@ -405,7 +405,7 @@ export class PracticeBuilder {
         ? `First appointment in about ${offer.first_appointment_days} days.`
         : offer.status === "waitlist" && Number.isInteger(offer.wait_weeks) ? `Wait about ${offer.wait_weeks} weeks.` : "";
       const label = { open: "Taking new patients", waitlist: "Waiting list open", closed: "Not taking new patients" }[offer.status];
-      return `<tr><th scope="row">${esc(t.label)}</th><td><span class="chip ${offer.status}">${label}</span><div class="muted">${esc(offer.note)} ${esc(wait)}</div></td></tr>`;
+      return `<tr><th scope="row">${esc(t.label)}</th><td><span class="chip ${offer.status}">${label}</span><p class="muted">${esc(offer.note)} ${esc(wait)}</p></td></tr>`;
     }).join("\n            ");
     const options = status.patient_types.map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("");
     const plans = (p.insurance_networks || []);
@@ -424,87 +424,92 @@ export class PracticeBuilder {
   <link rel="stylesheet" href="css/practice.css">
   <link rel="alternate" type="application/json" href="openlist.json" title="OpenList status">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Guide for language models">
-  <style>:root { --brand: ${esc(p.theme)}; }</style>
+  <style>/* The practice's own colour, from its status file, as the page's accent token. */ :root { --color-accent: ${esc(p.theme)}; --color-accent-2: color-mix(in oklab, ${esc(p.theme)} 78%, black); --color-focus: ${esc(p.theme)}; }</style>
   <script type="application/ld+json">${this.jsonLd()}</script>
   <script type="module" src="js/practice-page.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <div class="demo-banner">Demo practice for the OpenList project. It is not a real GP practice. Looking for a real GP? Try <a href="${esc(this.country.official_finder.url)}">${esc(this.country.official_finder.label)}</a> or <a href="${esc(this.finder)}">OpenList</a>.</div>
-  <header class="site"><div class="wrap"><span class="brand">${esc(p.name)}</span><nav aria-label="Page"><a href="#status">Status</a><a href="#check">Can you take me?</a><a href="#assistant">Ask us</a><a href="#for-agents">For agents</a></nav></div></header>
-  <main class="wrap">
-    <section class="hero">
-      <h1>${esc(p.name)}</h1>
-      <p class="lede">GP practice in ${esc(p.city)}. ${esc(p.address)}. Status updated ${esc(p.updated)}.</p>
-    </section>
-    <div class="grid">
-      <section class="card" id="status" aria-labelledby="status-heading">
-        <h2 id="status-heading">Who we are taking</h2>
+  <div class="demo-banner">Demo practice for the OpenList project, not a real GP practice. Need a real GP? Try <a href="${esc(this.country.official_finder.url)}">${esc(this.country.official_finder.label)}</a> or <a href="${esc(this.finder)}">OpenList</a>.</div>
+  <header class="site"><div class="wrap"><span class="brand">${esc(p.name)}</span><nav aria-label="Page"><a href="#status">Who we take</a><a href="#check">Can you take me?</a><a href="#assistant">Ask us</a><a href="#for-agents">For agents</a></nav></div></header>
+  <main id="page">
+    <div class="wrap hero">
+      <div>
+        <h1>${esc(p.name)}</h1>
+        <p class="lead">GP practice in ${esc(p.city)}, status updated ${esc(new Date(`${p.updated}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}.</p>
+        <div class="actions"><a class="button-link" href="#check">Can you take me?</a></div>
+      </div>
+      <section class="sheet" id="status" aria-labelledby="status-heading">
+        <div class="sheet-head"><h2 id="status-heading">Who we are taking</h2><span class="muted">Areas: ${esc(p.areas.join(", "))}</span></div>
         <table class="status-table">
           <tbody>
             ${rows}
           </tbody>
         </table>
-        <p class="muted">Areas served: ${esc(p.areas.join(", "))}</p>
-      </section>
-      <section class="card" aria-labelledby="details-heading">
-        <h2 id="details-heading">Practical details</h2>
-        <p><strong>Hours</strong></p><ul>${list(p.hours)}</ul>
-        <p><strong>Languages</strong></p><ul>${list(p.languages)}</ul>
-        <p><strong>Access</strong></p><ul>${list(p.accessibility)}</ul>
-        <p><strong>Services</strong></p><ul>${list(p.services)}</ul>
-        ${plans.length ? `<p><strong>Insurance networks</strong></p><ul>${list(plans)}</ul>` : ""}
       </section>
     </div>
-    <section class="card" id="check" aria-labelledby="check-heading">
-      <h2 id="check-heading">Can you take me?</h2>
-      <form id="check-form" class="stack">
-        <div><label for="check-type">I am a</label><select id="check-type">${options}</select></div>
-        <div><label for="check-area">${esc(this.country.area_label)} where I live</label><span class="muted"> Only the first part is used.</span><input id="check-area" autocomplete="postal-code" placeholder="${esc(this.country.area_example)}" required></div>
-        ${planField}
-        <button type="submit">Check</button>
-      </form>
-      <p id="check-result" class="result" role="status" hidden></p>
-      <div id="request-panel" hidden>
-        <h3>Ask us to take you</h3>
-        <form id="request-form" class="stack">
-          <div><label for="request-name">Full name</label><input id="request-name" autocomplete="name" required></div>
-          <div><label for="request-contact">Email or phone number</label><input id="request-contact" autocomplete="email" required></div>
-          <button type="submit">Send my request</button>
+    <div class="wrap page-body">
+      <section class="details" aria-labelledby="details-heading">
+        <h2 id="details-heading">Practical details</h2>
+        <dl class="facts">
+          <div><dt>Address</dt><dd>${esc(p.address)}</dd></div>
+          <div><dt>Hours</dt><dd><ul>${list(p.hours)}</ul></dd></div>
+          <div><dt>Languages</dt><dd><ul>${list(p.languages)}</ul></dd></div>
+          <div><dt>Access</dt><dd><ul>${list(p.accessibility)}</ul></dd></div>
+          <div><dt>Services</dt><dd><ul>${list(p.services)}</ul></dd></div>
+          ${plans.length ? `<div><dt>Insurance networks</dt><dd><ul>${list(plans)}</ul></dd></div>` : ""}
+        </dl>
+      </section>
+      <section class="sheet" id="check" aria-labelledby="check-heading">
+        <div class="sheet-head"><h2 id="check-heading">Can you take me?</h2><span class="muted">Checked here, in your browser.</span></div>
+        <form id="check-form" class="stack">
+          <div><label for="check-type">I am a</label><select id="check-type">${options}</select></div>
+          <div><label for="check-area">${esc(this.country.area_label)} where I live <span class="muted">(only the first part is used)</span></label><input id="check-area" autocomplete="postal-code" placeholder="${esc(this.country.area_example)}" required></div>
+          ${planField}
+          <div><button type="submit">Check</button></div>
         </form>
-        <p id="request-result" role="status"></p>
-      </div>
-      <h3>Requests from this device</h3>
-      <p id="my-requests-empty" class="muted">None yet.</p>
-      <ul id="my-requests"></ul>
-    </section>
-    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask ${esc(p.name)}</h2>
-      <p>Ask whether we can take you, how long the wait is, or ask us to add you to our list. Other sites' assistants, like OpenList, can ask us too.</p>
-      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm every request before it is sent.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+        <p id="check-result" class="result" role="status" hidden></p>
+        <div id="request-panel" hidden>
+          <h3>Ask us to take you</h3>
+          <form id="request-form" class="stack">
+            <div><label for="request-name">Full name</label><input id="request-name" autocomplete="name" required></div>
+            <div><label for="request-contact">Email or phone number</label><input id="request-contact" autocomplete="email" required></div>
+            <div><button type="submit">Send my request</button></div>
+          </form>
+          <p id="request-result" role="status"></p>
         </div>
-        <div data-ns-slot="settings"></div>
-      </div>
-    </section>
-    <section class="card agents" id="for-agents" aria-labelledby="agents-heading">
-      <h2 id="agents-heading">For AI agents</h2>
-      <dl>
-        <dt>Agent network</dt><dd><code>${esc(this.networkUrl)}</code></dd>
-        <dt>Agent manifest</dt><dd><a href="agent-manifest.json">agent-manifest.json</a></dd>
-        <dt>OpenList status (CORS JSON)</dt><dd><a href="openlist.json">openlist.json</a></dd>
-        <dt>Guide for language models</dt><dd><a href="llms.txt">llms.txt</a></dd>
-        <dt>Agent card</dt><dd><a href=".well-known/agent-card.json">.well-known/agent-card.json</a></dd>
-        <dt>WebMCP tools</dt><dd><code>get_practice_status</code>, <code>check_eligibility</code> (read only)</dd>
-      </dl>
-    </section>
+        <h3 class="requests-head">Requests from this device</h3>
+        <p id="my-requests-empty" class="muted">None yet.</p>
+        <ul id="my-requests"></ul>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask ${esc(p.name)}</h2>
+        <p>Ask whether we can take you, how long the wait is, or ask us to add you. Other sites’ assistants, like OpenList, can ask us too.</p>
+        <p class="assistant-note muted">Your messages go only to the AI provider you choose in the settings. You confirm every request before it is sent.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+      <section class="agents" id="for-agents" aria-labelledby="agents-heading">
+        <h2 id="agents-heading">For AI agents</h2>
+        <dl>
+          <dt>Agent network</dt><dd><code>${esc(this.networkUrl)}</code></dd>
+          <dt>Agent manifest</dt><dd><a href="agent-manifest.json">agent-manifest.json</a></dd>
+          <dt>OpenList status (CORS JSON)</dt><dd><a href="openlist.json">openlist.json</a></dd>
+          <dt>Guide for language models</dt><dd><a href="llms.txt">llms.txt</a></dd>
+          <dt>Agent card</dt><dd><a href=".well-known/agent-card.json">.well-known/agent-card.json</a></dd>
+          <dt>WebMCP tools</dt><dd><code>get_practice_status</code>, <code>check_eligibility</code> (read only)</dd>
+        </dl>
+      </section>
+    </div>
   </main>
-  <footer class="site"><div class="wrap">Part of <a href="${esc(this.finder)}">OpenList</a>, the open way to find a GP who will take you. This page was made with the OpenList Practice Kit. Demo data, made up for the demonstration.</div></footer>
+  <footer class="site"><div class="wrap"><p>Part of <a href="${esc(this.finder)}">OpenList</a>, the open way to find a GP who will take you. Made with the OpenList Practice Kit. Demo data, made up for the demonstration.</p></div></footer>
 </body>
 </html>
 `;
@@ -517,7 +522,7 @@ export class PracticeBuilder {
    * :return: SVG text.
    */
   static favicon(color) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${esc(color)}"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff"/></svg>\n`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="4" fill="${esc(color)}"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#eef1f4"/></svg>\n`;
   }
 
   /**

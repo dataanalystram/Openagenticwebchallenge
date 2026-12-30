@@ -4,16 +4,40 @@
   "network": "abbeyriver_desk",
   "country": "IE",
   "city": "Limerick",
-  "address": "3 Sir Harry's Mall, Limerick (demo address)",
-  "areas": ["V94"],
-  "languages": ["English", "Portuguese"],
-  "hours": ["Mon to Fri 9:00 to 17:30"],
-  "accessibility": ["Step-free entrance", "Hearing loop at reception"],
-  "services": ["General consultations", "Minor surgery", "Travel vaccines"],
+  "address": "3 Sir Harry’s Mall, Limerick (demo address)",
+  "areas": [
+    "V94"
+  ],
+  "languages": [
+    "English",
+    "Portuguese"
+  ],
+  "hours": [
+    "Mon to Fri 9:00 to 17:30"
+  ],
+  "accessibility": [
+    "Step-free entrance",
+    "Hearing loop at reception"
+  ],
+  "services": [
+    "General consultations",
+    "Minor surgery",
+    "Travel vaccines"
+  ],
   "accepting": {
-    "private": {"status": "waitlist", "wait_weeks": 16, "note": "List closed. Private waiting list open, about 16 weeks."},
-    "medical_card": {"status": "closed", "note": "Not taking new medical card patients."},
-    "gp_visit_card": {"status": "closed", "note": "Not taking new GP visit card patients."}
+    "private": {
+      "status": "waitlist",
+      "wait_weeks": 16,
+      "note": "List closed. Private waiting list open, about 16 weeks."
+    },
+    "medical_card": {
+      "status": "closed",
+      "note": "Not taking new medical card patients."
+    },
+    "gp_visit_card": {
+      "status": "closed",
+      "note": "Not taking new GP visit card patients."
+    }
   },
   "theme": "#7a3b1e",
   "updated": "2026-12-30"

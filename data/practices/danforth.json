@@ -5,13 +5,34 @@
   "country": "CA",
   "city": "Toronto",
   "address": "512 Danforth Avenue, Toronto (demo address)",
-  "areas": ["M4J", "M4K"],
-  "languages": ["English", "French", "Greek"],
-  "hours": ["Mon to Fri 8:00 to 17:00", "Sat 9:00 to 13:00"],
-  "accessibility": ["Step-free entrance"],
-  "services": ["Family doctors", "Nurse practitioners", "Dietitian", "Social worker"],
+  "areas": [
+    "M4J",
+    "M4K"
+  ],
+  "languages": [
+    "English",
+    "French",
+    "Greek"
+  ],
+  "hours": [
+    "Mon to Fri 8:00 to 17:00",
+    "Sat 9:00 to 13:00"
+  ],
+  "accessibility": [
+    "Step-free entrance"
+  ],
+  "services": [
+    "Family doctors",
+    "Nurse practitioners",
+    "Dietitian",
+    "Social worker"
+  ],
   "accepting": {
-    "provincial_card": {"status": "waitlist", "wait_weeks": 20, "note": "Not rostering new patients directly. New patients come through Health Care Connect."}
+    "provincial_card": {
+      "status": "waitlist",
+      "wait_weeks": 20,
+      "note": "Not rostering new patients directly. New patients come through Health Care Connect."
+    }
   },
   "theme": "#8a1538",
   "updated": "2026-12-30"

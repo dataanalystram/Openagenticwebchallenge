@@ -77,6 +77,10 @@ class HubBuilder {
     }
     await cp(path.join(ROOT, "kit", "template", "js", "openlist-core.js"), path.join(this.out, "js", "openlist-core.js"));
     await cp(path.join(HUB, "css"), path.join(this.out, "css"), { recursive: true });
+    await cp(path.join(ROOT, "kit", "template", "fonts"), path.join(this.out, "fonts"), { recursive: true });
+    for (const name of ["tokens.css", "base.css"]) {
+      await cp(path.join(ROOT, "kit", "template", "css", name), path.join(this.out, "css", name));
+    }
     await cp(path.join(HUB, "bridge"), path.join(this.out, "bridge"), { recursive: true });
     for (const name of ["site-actions.js", "site.js"]) {
       await cp(path.join(HUB, name), path.join(this.out, name));
@@ -259,7 +263,7 @@ class HubBuilder {
       allowed_peers: [...new Set(this.directory.map((p) => new URL(p.page).origin))],
       peer_policy: { mode: "closed", deny_origins: [], note: "Calls only the GP practice sites in allowed_peers, after the visitor agrees on a card for each." },
       agent_mcp: { protocol: "openlist-agent-mcp/v1", network: NETWORK, front_man: NETWORK, available: false, reason: "This is a static bundle; a public MCP facade requires an application host." },
-      theme: { primary: "#0f4c4a" },
+      theme: { primary: "#970d63" },
       linking: {
         protocol: "openlist-link/v1",
         exports: [{ network: NETWORK, front_man: NETWORK, aliases: [NETWORK], url: NETWORK }],
@@ -346,21 +350,18 @@ class HubBuilder {
     const tabs = Object.entries(c).map(([code, info]) => `<button type="button" role="tab" data-country-tab="${code}" aria-selected="${code === "IE"}" aria-controls="country-${code}">${esc(info.name)}</button>`).join("");
     const panels = Object.entries(c).map(([code, info]) => `
         <div class="country-grid" id="country-${code}" role="tabpanel" data-country-panel="${code}"${code === "IE" ? "" : " hidden"}>
-          <div class="card">
-            <h3>${esc(info.problem)}</h3>
-            ${info.stats.map((s) => `<div class="stat"><p>${esc(s.text)}</p><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a></div>`).join("")}
+          <div>
+            ${info.stats.slice(0, 1).map((s) => `<div class="stat"><p>${esc(s.text)}</p><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a></div>`).join("")}
           </div>
-          <div class="card">
+          <div class="route">
             <h3>If no practice will take you</h3>
             <p>${esc(info.refused_route.text)}</p>
             <p><strong>${esc(info.refused_route.contact)}</strong>. <a href="${esc(info.refused_route.url)}" rel="noopener">Official page</a></p>
-            ${info.refused_route.private_text ? `<p class="muted">${esc(info.refused_route.private_text)}</p>` : ""}
             <p>Official directory: <a href="${esc(info.official_finder.url)}" rel="noopener">${esc(info.official_finder.label)}</a></p>
-            <p class="muted">Patient types: ${esc(info.patient_types.map((t) => t.label).join(", "))}.</p>
           </div>
         </div>`).join("");
-    const demoList = this.directory.map((p) => `<li><a href="${esc(p.page)}">${esc(p.name)}</a>, ${esc(p.city)} (${esc(p.country)})</li>`).join("");
-    const sample = JSON.stringify({ openlist: "1.0", id: "your-practice", name: "Your Practice", country: "IE", city: "Limerick", areas: ["V94"], accepting: { private: { status: "waitlist", wait_weeks: 10, note: "Private list full, waiting list open." }, medical_card: { status: "open", first_appointment_days: 6, note: "Taking medical card patients in V94." } }, updated: "2026-12-30" }, null, 2);
+    const demoList = this.directory.map((p) => `<li><a href="${esc(p.page)}">${esc(p.name)}</a></li>`).join("");
+    const sample = JSON.stringify({ id: "your-practice", name: "Your Practice", country: "IE", areas: ["V94"], accepting: { medical_card: { status: "open", first_appointment_days: 6 } } }, null, 2);
     const ie = c.IE.stats;
     return `<!doctype html>
 <html lang="en">
@@ -379,42 +380,50 @@ class HubBuilder {
 </head>
 <body>
   <a class="skip" href="#search">Skip to the search</a>
-  <div class="demo-note">Hackathon demo. Every practice here is made up, so no request reaches a real doctor.${this.primary ? ` This copy is hosted on GitHub Pages; the main site is <a href="${esc(this.primary)}">here</a>.` : ""}</div>
+  <div class="demo-note">Hackathon demo: every practice here is made up, so no request reaches a real doctor.${this.primary ? ` This copy runs on GitHub Pages; the <a href="${esc(this.primary)}">main site</a> also serves MCP.` : ""}</div>
   <header class="top"><div class="wrap">
     <a class="logo" href="./">${HubBuilder.logo(true)}<span>OpenList</span></a>
-    <nav aria-label="Main"><a href="#search">Find a GP</a><a href="#problem">The problem</a><a href="#how">How agents work</a><a href="#record">Your record</a><a href="#countries">Four countries</a><a href="#kit">For practices</a><a href="#for-agents">For agents</a></nav>
+    <nav aria-label="Main"><a href="#search">Find a GP</a><a href="#problem">The problem</a><a href="#how">How it works</a><a href="#record">Your record</a><a href="#countries">Countries</a><a href="#kit">For practices</a><a href="#for-agents">For agents</a></nav>
   </div></header>
-  <section class="hero"><div class="wrap"><div>
-    <h1>Find a GP who will actually take you.</h1>
-    <p>OpenList asks GP practices directly, on their own websites, whether they can take someone like you. You approve each one first. Every answer is saved, with its date, in a record that only you hold. There's no central database and no account.</p>
-    <div class="proof">
-      <div><strong>3 in 4</strong> <span>Irish GPs were not taking new medical card patients (ICGP)</span></div>
-      <div><strong>5.9 million</strong> <span>adults in Canada have no regular primary care</span></div>
-      <div><strong>102 million</strong> <span>people in the US live in primary care shortage areas</span></div>
+  <section class="hero" aria-labelledby="hero-heading"><div class="wrap">
+    <div>
+      <h1 id="hero-heading">Find a GP who will take you.</h1>
+      <p class="lead">We ask each practice for you, and keep every answer as proof.</p>
+      <div class="actions"><a class="button-link" href="#search">Check practices near you</a><a class="button-link ghost" href="#how">How it works</a></div>
     </div>
-  </div>
-  <aside class="hero-aside" aria-label="Example answers">
-    <span class="label">Example: medical card, Limerick V94</span>
-    <div class="mini"><b>Curragower Family Practice</b><span class="chip can_register">Can take you</span></div>
-    <div class="mini"><b>Abbey River Medical Centre</b><span class="chip closed">Full</span></div>
-    <div class="mini"><b>Ballinacurra Road Surgery</b><span class="chip closed">Full</span></div>
-    <div class="mini"><b>Mungret Gate Health</b><span class="chip closed">Full</span></div>
-    <span class="foot">Each answer came from the practice's own agent, and each is saved with its date.</span>
-  </aside>
+    <figure class="sheet" aria-label="Example record">
+      <div class="sheet-head"><h2>Answers for a medical card holder in V94</h2><span class="muted">Example</span></div>
+      <table class="register">
+        <thead><tr><th>Practice</th><th>Answer</th><th class="num">First visit</th></tr></thead>
+        <tbody>
+          <tr><td>Curragower Family Practice</td><td><span class="chip can_register">Can take you</span></td><td class="num">6 days</td></tr>
+          <tr><td>Abbey River Medical Centre</td><td><span class="chip closed">Full</span></td><td class="num">None</td></tr>
+          <tr><td>Ballinacurra Road Surgery</td><td><span class="chip closed">Full</span></td><td class="num">None</td></tr>
+          <tr><td>Mungret Gate Health</td><td><span class="chip closed">Full</span></td><td class="num">None</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="sheet-foot">Each line came from the practice’s own agent and is saved with its date.</figcaption>
+    </figure>
   </div></section>
-  <main class="wrap">
+  <section class="figures" aria-label="The problem in figures"><div class="wrap">
+    <div class="figure-cell"><strong>3 in 4</strong><p>Irish GPs were not taking new medical card patients.</p><a href="${esc(ie[0].url)}" rel="noopener">${esc(ie[0].source)}</a></div>
+    <div class="figure-cell"><strong>5.9 million</strong><p>adults in Canada have no regular primary care.</p><a href="${esc(c.CA.stats[0].url)}" rel="noopener">${esc(c.CA.stats[0].source)}</a></div>
+    <div class="figure-cell"><strong>102 million</strong><p>people in the US live in primary care shortage areas.</p><a href="${esc(c.US.stats[0].url)}" rel="noopener">${esc(c.US.stats[0].source)}</a></div>
+  </div></section>
+  <main id="main">
+  <div class="wrap page-body">
     <section class="search" id="search" aria-labelledby="search-heading">
-      <div class="card">
-        <h2 id="search-heading" style="margin-top:0">Who are you looking for a GP for?</h2>
+      <div class="sheet search-sheet">
+        <div class="sheet-head"><h2 id="search-heading">Who is the GP for?</h2><span class="muted">Only public status files are read. Nothing about you is sent.</span></div>
         <form id="search-form">
           <div><label for="search-country">Country</label><select id="search-country">${countryOptions}</select></div>
           <div><label for="search-type">I am a</label><select id="search-type"></select></div>
           <div><label for="search-area" id="search-area-label">${esc(c.IE.area_label)}</label><input id="search-area" autocomplete="postal-code" placeholder="${esc(c.IE.area_example)}" required></div>
           <div class="row-plan" id="search-plan-row" hidden><label for="search-plan">Insurance plan (private insurance only)</label><input id="search-plan" placeholder="Tufts Health Plan"></div>
           <div class="buttons">
-            <button type="submit">Check practices now (no AI key needed)</button>
-            <button type="button" class="ghost" id="ask-assistant">Ask the OpenList assistant</button>
-            <span class="muted">We only read each practice's public status file. Nothing about you is sent.</span>
+            <button type="submit">Check practices now</button>
+            <button type="button" class="ghost" id="ask-assistant">Ask the assistant instead</button>
+            <span class="muted">No AI key needed.</span>
           </div>
         </form>
         <p id="results-notice" class="muted" role="status"></p>
@@ -424,62 +433,45 @@ class HubBuilder {
 
     <section class="block" id="problem" aria-labelledby="problem-heading">
       <h2 id="problem-heading">The problem we solve</h2>
-      <p class="intro">Finding a GP who is taking new patients means phoning practice after practice, with nothing written down. When every one says no, the official route needs evidence you never kept.</p>
-      <div class="compare">
-        <div class="card before">
-          <h3>Today</h3>
-          <ul>
-            <li>You phone practice after practice during working hours. Most say "we're full", and some never answer.</li>
-            <li>Practice websites are out of date, or say nothing about new patients.</li>
-            <li>Directories list practices, not whether they are taking people like you.</li>
-            <li>Nobody records who said no or when, so you can't prove three refusals to the HSE.</li>
-            <li>Every practice gets the same calls over and over, from the same worried people.</li>
-          </ul>
-        </div>
-        <div class="card after">
-          <h3>With OpenList</h3>
-          <ul>
-            <li>One question asks every nearby practice at once, and you approve each one.</li>
-            <li>Practices answer from their own live status, with their own rules: open, waiting list or full, and how long.</li>
-            <li>It knows each country's patient types: medical card, NHS, OHIP, Medicaid or an insurance plan.</li>
-            <li>Every answer is dated and tamper-evident, ready for the official route.</li>
-            <li>Practices update one file instead of answering the same phone call over and over.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="who">
-        <div><strong>Patients</strong> <span>An answer in minutes instead of days, plus proof when nobody can help.</span></div>
-        <div><strong>Practices</strong> <span>Fewer calls. They publish once and stay in control of their own rules.</span></div>
-        <div><strong>Health services</strong> <span>Dated refusal records can make GP assignment quicker to check.</span></div>
-        <div><strong>Any agent</strong> <span>An open format and open networks that any agent can call, with no platform lock-in.</span></div>
-      </div>
+      <p class="intro">Today you phone practice after practice, and keep no proof when they all say no.</p>
+      <table class="compare">
+        <thead><tr><th></th><th>Today</th><th>With OpenList</th></tr></thead>
+        <tbody>
+          <tr><td>Who is open?</td><td>Phone each practice in office hours.</td><td>One question to every practice nearby.</td></tr>
+          <tr><td>For someone like me?</td><td>Directories don’t say who they take.</td><td>Answers for your patient type.</td></tr>
+          <tr><td>Proof of refusals</td><td>Nobody writes it down.</td><td>A dated, tamper-evident record.</td></tr>
+          <tr><td>For practices</td><td>The same call, again and again.</td><td>One file, their own rules.</td></tr>
+        </tbody>
+      </table>
     </section>
+  </div>
 
-    <section class="block" id="how" aria-labelledby="how-heading">
-      <h2 id="how-heading">How the agents work</h2>
-      <p class="intro">Three kinds of agent, each on its own website, all running in your browser on your own AI key. No OpenList server sees your data: the sites are static files, and the agents run in your tab.</p>
-      <div class="lanes" role="img" aria-label="Diagram: you, the OpenList agent and each practice's agent, and what passes between them">
-        <div class="lane"><span class="lane-tag">You</span><strong>Your browser</strong><span>Holds your key, your search and your record. Nothing leaves without your OK.</span></div>
-        <div class="lane"><span class="lane-tag">the OpenList site</span><strong>OpenList agent</strong><span>Knows the directory and each country's rules. It writes one short question per practice.</span></div>
-        <div class="lane"><span class="lane-tag">each practice's own site</span><strong>Practice agents</strong><span>Each practice runs its own front desk agent and answers with its own rules.</span></div>
-      </div>
-      <ol class="flow">
-        <li><b>You ask.</b> "I have a medical card and live in V94. Who can take me?"</li>
-        <li><b>OpenList plans.</b> It reads the directory and picks the practices that serve V94.</li>
-        <li><b>You approve.</b> A card names each practice and shows the exact question: "Can you take a medical_card patient in V94?" Your name is never in it.</li>
-        <li><b>The practice answers.</b> Its agent loads from its own site and checks eligibility with the practice's own code, through its action bridge. It replies: open, waiting list or full, with the wait.</li>
-        <li><b>OpenList records.</b> Each answer goes into your record, dated and chained to the one before. It then tells you what that means: "3 refusals: the HSE can assign you a GP."</li>
-        <li><b>You join, on their site.</b> "Ask Curragower to add me" opens the practice's own window. You type your details there, and the chat only gets a reference.</li>
-      </ol>
-      <p class="muted">Other agents can join in too. Any agent site can call the OpenList network or a practice's network. MCP clients can use <code>${esc(this.mcpUrl)}</code>, and browser agents can use the page's WebMCP tools.</p>
-    </section>
+  <section class="band-ink" id="how" aria-labelledby="how-heading"><div class="wrap">
+    <h2 id="how-heading">How the agents work</h2>
+    <p class="intro">Each agent lives on its own website and runs in your browser, on your key. No OpenList server sees your data.</p>
+    <div class="lanes" role="img" aria-label="You, the OpenList agent and each practice’s agent">
+      <div class="lane"><span class="lane-tag">Your browser</span><strong>You</strong><span>Hold the key, the search and the record.</span></div>
+      <div class="lane"><span class="lane-tag">The OpenList site</span><strong>OpenList agent</strong><span>Picks the practices and asks each one.</span></div>
+      <div class="lane"><span class="lane-tag">Each practice’s site</span><strong>Practice agents</strong><span>Answer with the practice’s own rules.</span></div>
+    </div>
+    <ol class="flow">
+      <li><span><b>You ask.</b> “Medical card, V94. Who can take me?”</span></li>
+      <li><span><b>OpenList plans.</b> It picks the practices that serve V94.</span></li>
+      <li><span><b>You approve.</b> A card shows each practice and the exact question. Your name is never in it.</span></li>
+      <li><span><b>The practice answers.</b> Its own agent checks its own rules: open, waiting list or full.</span></li>
+      <li><span><b>OpenList records.</b> Each answer is dated and chained, with what it means for you.</span></li>
+      <li><span><b>You join on their site.</b> The practice’s own window opens for your details.</span></li>
+    </ol>
+    <p class="muted">Other agents can call any of these networks. MCP clients can use <code>${esc(this.mcpUrl)}</code>.</p>
+  </div></section>
 
+  <div class="wrap page-body">
     <section class="block" id="record" aria-labelledby="record-heading">
       <h2 id="record-heading">Your record</h2>
-      <p class="intro">Every answer is saved here with its date and a fingerprint that links it to the one before, so nobody can quietly change or remove a line. It stays in this browser. In Ireland, three refusals is what medical card and GP visit card holders need before the HSE can assign them a GP.</p>
-      <div class="card">
+      <p class="intro">Each answer is saved in this browser with its date and a fingerprint linked to the line before, so no line can be quietly changed.</p>
+      <div class="sheet">
         <p id="record-advice" class="record-advice">No answers recorded yet.</p>
-        <p id="record-empty" class="muted">Your record is empty. Run a check or ask the assistant.</p>
+        <p id="record-empty" class="muted">Run a check or ask the assistant.</p>
         <table class="record"><thead><tr><th>#</th><th>When</th><th>Practice</th><th>Patient type</th><th>Answer</th><th>How</th><th>Fingerprint</th></tr></thead><tbody id="record-rows"></tbody></table>
         <p id="record-verify" class="muted"></p>
         <div class="record-actions">
@@ -490,10 +482,10 @@ class HubBuilder {
       </div>
     </section>
 
-    <section id="assistant" class="assistant block card" aria-labelledby="assistant-heading">
+    <section id="assistant" class="assistant block" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask OpenList</h2>
-      <p>Tell it your country, what kind of patient you are and your area. It asks each practice's own assistant, showing you a card for each one first, then records every answer. If a practice can take you, it can ask that practice to add you. You type your details on the practice's own site, never here.</p>
-      <p class="assistant-note">No key? Open AI model settings and choose Connect with OpenRouter, which uses a free model. Your messages and this page's data go to the AI provider you choose. Each practice's assistant runs here, in your browser, on your key, and gets only the short question shown on its card.</p>
+      <p>Tell it your country, patient type and area. It asks each practice, with a card for each first, and records every answer.</p>
+      <p class="assistant-note muted">No key? In AI model settings, choose Connect with OpenRouter for a free model. Your messages go only to the provider you choose.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
@@ -507,27 +499,25 @@ class HubBuilder {
 
     <section class="block" id="countries" aria-labelledby="countries-heading">
       <h2 id="countries-heading">The same problem in four countries</h2>
-      <p class="intro">The rules differ but the work is the same everywhere: find out who is open, and keep proof when nobody is. OpenList speaks each country's patient types and points to its official route.</p>
       <div class="tabs" role="tablist" aria-label="Countries">${tabs}</div>
       ${panels}
     </section>
 
-
     <section class="block" id="kit" aria-labelledby="kit-heading">
-      <h2 id="kit-heading">For practices: the OpenList Practice Kit</h2>
-      <p class="intro">Fill in one JSON file and run one command. You get your own page, your status file, your own assistant and the bridge that lets OpenList, and any other agent site, ask you directly. It's free and open source.</p>
+      <h2 id="kit-heading">For practices: the Practice Kit</h2>
+      <p class="intro">One JSON file and one command give a practice its page, status file, agent and bridge. Free and open source.</p>
       <div class="country-grid">
         <pre class="code">${esc(sample)}</pre>
-        <div class="card">
+        <div class="kit-steps">
           <h3>Three steps</h3>
-          <ol><li>Copy the example and fill in who you are taking.</li><li>Run <code>node kit/build-practice.mjs practice.json --base https://your.site/ --finder ${esc(this.base)} --out site</code></li><li>Upload the folder to any static host. Update the file whenever your list opens or closes.</li></ol>
+          <ol><li>Fill in who you are taking.</li><li>Run <code>node kit/build-practice.mjs</code> on it.</li><li>Upload the folder to any static host.</li></ol>
           <p><a href="${REPO}/tree/main/kit">Get the kit on GitHub</a></p>
-          <p class="muted">Demo practices: </p><ul class="muted">${demoList}</ul>
+          <p class="muted">Demo practices built with it:</p><ul class="muted">${demoList}</ul>
         </div>
       </div>
     </section>
 
-    <section class="block card" id="for-agents" aria-labelledby="agents-heading">
+    <section class="block" id="for-agents" aria-labelledby="agents-heading">
       <h2 id="agents-heading">For AI agents</h2>
       <dl class="agents">
         <dt>Agent network</dt><dd><code>${esc(this.base)}${NETWORK}</code></dd>
@@ -538,20 +528,21 @@ class HubBuilder {
         <dt>Guide for language models</dt><dd><a href="llms.txt">llms.txt</a></dd>
         <dt>Agent card</dt><dd><a href=".well-known/agent-card.json">.well-known/agent-card.json</a></dd>
         <dt>WebMCP tools</dt><dd><code>find_gp_practices</code>, <code>get_country_guide</code> (read only)</dd>
-        <dt>MCP server (Streamable HTTP, read only)</dt><dd><code>${esc(this.mcpUrl)}</code>: <code>find_gp_practices</code>, <code>get_country_guide</code></dd>
+        <dt>MCP server (read only)</dt><dd><code>${esc(this.mcpUrl)}</code></dd>
         <dt>Source</dt><dd><a href="${REPO}">${REPO}</a></dd>
       </dl>
     </section>
+  </div>
   </main>
   <dialog id="consent-dialog" aria-labelledby="consent-title">
     <form method="dialog">
       <h2 id="consent-title">Check these practices?</h2>
-      <p>OpenList will read the public status file of each practice below. It's a plain read: no name, key or search detail is sent, and the answer is worked out here, in your browser.</p>
+      <p>OpenList will read each practice’s public status file. No name, key or search detail is sent; the answer is worked out in your browser.</p>
       <ul id="consent-hosts"></ul>
-      <div class="actions"><button value="allow">Check them</button><button value="deny" class="ghost">Don't contact anyone</button></div>
+      <div class="actions"><button value="allow">Check them</button><button value="deny" class="ghost">Don’t contact anyone</button></div>
     </form>
   </dialog>
-  <footer class="site"><div class="wrap">OpenList is open source. The practices are demo sites made for the Open Agentic Web Challenge, and their names, addresses and statuses are made up. Figures cite their sources: ${esc(ie[0].source)}; ${esc(ie[1].source)}. Need a GP now? Use your country's official directory in the section above.</div></footer>
+  <footer class="site"><div class="wrap"><p>OpenList is open source. The practices are demo sites for the Open Agentic Web Challenge; their names, addresses and statuses are made up. Need a GP now? Use your country’s official directory, listed under Countries.</p></div></footer>
 </body>
 </html>
 `;
@@ -564,7 +555,11 @@ class HubBuilder {
    * :return: SVG text.
    */
   static logo(inline = false) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"${inline ? ' aria-hidden="true"' : ""}><rect width="64" height="64" rx="16" fill="${inline ? "#e8a33d" : "#0f4c4a"}"/><path d="M16 22h20M16 32h14M16 42h10" stroke="${inline ? "#0f4c4a" : "#f7f4ec"}" stroke-width="5" stroke-linecap="round"/><path d="M36 41l6 6 11-14" fill="none" stroke="${inline ? "#0f4c4a" : "#e8a33d"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    // Inline in the page, the mark takes the page's own tokens; as a favicon it carries its own colours.
+    const box = inline ? "var(--color-ink)" : "#060e15";
+    const line = inline ? "var(--color-sheet)" : "#eef1f4";
+    const tick = inline ? "var(--color-accent-ink)" : "#d84a92";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"${inline ? ' aria-hidden="true"' : ""}><rect width="64" height="64" rx="4" style="fill:${box}"/><path d="M16 22h20M16 32h14M16 42h10" style="stroke:${line}" stroke-width="5" stroke-linecap="square"/><path d="M36 41l6 6 11-14" fill="none" style="stroke:${tick}" stroke-width="5" stroke-linecap="square"/></svg>`;
     return inline ? svg : `${svg}\n`;
   }
 }

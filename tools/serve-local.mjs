@@ -15,7 +15,7 @@ const local = JSON.parse(await readFile(path.join(ROOT, "sites.json"), "utf8")).
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".txt": "text/plain; charset=utf-8",
-  ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".hocon": "text/plain; charset=utf-8",
+  ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".hocon": "text/plain; charset=utf-8",
 };
 
 /**
@@ -53,7 +53,7 @@ async function serve(folder, port) {
   } catch {
     // No _headers file: serve plain files.
   }
-  http.createServer(async (request, response) => {
+  const handler = async (request, response) => {
     const url = new URL(request.url, "http://localhost");
     let file = path.normalize(path.join(folder, decodeURIComponent(url.pathname)));
     if (!file.startsWith(folder)) {
@@ -76,7 +76,10 @@ async function serve(folder, port) {
     } catch {
       response.writeHead(404, { "Content-Type": "text/plain" }).end("Not found");
     }
-  }).listen(port, "127.0.0.1");
+  };
+  // Browsers may resolve "localhost" to either address, so listen on both loopbacks only.
+  http.createServer(handler).listen(port, "127.0.0.1");
+  http.createServer(handler).on("error", () => {}).listen(port, "::1");
   console.log(`${path.basename(folder)}: http://localhost:${port}/`);
 }
 

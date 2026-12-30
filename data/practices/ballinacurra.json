@@ -5,15 +5,43 @@
   "country": "IE",
   "city": "Limerick",
   "address": "88 Ballinacurra Road, Limerick (demo address)",
-  "areas": ["V94"],
-  "languages": ["English", "Hindi", "Malayalam"],
-  "hours": ["Mon to Thu 8:00 to 19:00", "Fri 8:00 to 16:00"],
-  "accessibility": ["Step-free entrance", "Accessible toilet", "Evening appointments"],
-  "services": ["General consultations", "Sexual health", "Mental health first contact", "Phlebotomy"],
+  "areas": [
+    "V94"
+  ],
+  "languages": [
+    "English",
+    "Hindi",
+    "Malayalam"
+  ],
+  "hours": [
+    "Mon to Thu 8:00 to 19:00",
+    "Fri 8:00 to 16:00"
+  ],
+  "accessibility": [
+    "Step-free entrance",
+    "Accessible toilet",
+    "Evening appointments"
+  ],
+  "services": [
+    "General consultations",
+    "Sexual health",
+    "Mental health first contact",
+    "Phlebotomy"
+  ],
   "accepting": {
-    "private": {"status": "open", "first_appointment_days": 3, "note": "Taking new private patients from V94."},
-    "medical_card": {"status": "closed", "note": "Medical card list is full."},
-    "gp_visit_card": {"status": "closed", "note": "GP visit card list is full."}
+    "private": {
+      "status": "open",
+      "first_appointment_days": 3,
+      "note": "Taking new private patients from V94."
+    },
+    "medical_card": {
+      "status": "closed",
+      "note": "Medical card list is full."
+    },
+    "gp_visit_card": {
+      "status": "closed",
+      "note": "GP visit card list is full."
+    }
   },
   "theme": "#3b3f8f",
   "updated": "2026-12-30"

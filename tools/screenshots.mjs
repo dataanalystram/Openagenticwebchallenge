@@ -118,7 +118,7 @@ try {
   await page.shot("04-consent.png", "#consent-dialog", 24);
   await page.eval(`document.querySelector('#consent-dialog button[value="allow"]').click()`);
   await sleep(2500);
-  await page.shot("05-results.png", "#search .card");
+  await page.shot("05-results.png", "#search .sheet");
   await page.shot("06-record.png", "#record");
   await page.shot("07-assistant.png", "#assistant");
   await page.eval(`document.querySelector('[data-country-tab="US"]').click()`);
@@ -127,7 +127,7 @@ try {
   await page.open("http://localhost:8085/");
   await page.eval(`(() => { const s = document.querySelector("#check-type"); s.value = "nhs_in_area"; document.querySelector("#check-area").value = "LS5 3AB"; document.querySelector("#check-form").requestSubmit(); })()`);
   await sleep(400);
-  await page.shot("09-practice.png", "main", 0);
+  await page.shot("09-practice.png", "#page", 0);
   ws.close();
 } finally {
   browser.kill();

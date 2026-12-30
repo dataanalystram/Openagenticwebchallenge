@@ -122,6 +122,19 @@ with limited places, such as childcare, dentists and home care.
 | schema.org | `MedicalClinic` JSON-LD with `isAcceptingNewPatients` |
 | Deep links | `/?country=IE&type=medical_card&area=V94` fills the search and contacts nobody |
 
+## Design
+
+The pages use the Almanac theme from [Hallmark](https://github.com/Nutlope/hallmark), an open design system that rejects AI-default patterns. The look is a reference book's: slate paper, blue-black ink, two rule weights, square corners and one deep accent. Each practice page uses its own colour from its status file as that accent. Every colour and font is a token, and the fonts are self-hosted, so the pages make no third-party requests.
+
+The pages were checked with Hallmark's `sloplint` at eight widths in a real browser:
+
+| Page | Floor failures | Notes |
+| --- | --- | --- |
+| Finder | 1 | The country guide screen carries about 150 words. Each line is a sourced figure or an official route, so it stays. |
+| Practice | 2 | The first screen carries the practice's status table, which is its answer. The hero count includes the demo banner. |
+
+Every waiver and its reason is recorded at the top of each stylesheet.
+
 ## For judges: where to look
 
 | Criterion | Evidence |
@@ -221,4 +234,4 @@ node hub/build-hub.mjs --env pages --out site     # then publish site/ to the gh
 
 ## License
 
-MIT for OpenList's own code (see `LICENSE`). `vendor/agentify/` is Apache 2.0.
+MIT for OpenList's own code (see `LICENSE`). `vendor/agentify/` is Apache 2.0. `tokens.css` and `base.css` come from Hallmark's scaffold (MIT). The fonts (Hanken Grotesk, Newsreader and IBM Plex Mono) are under the SIL Open Font License.
