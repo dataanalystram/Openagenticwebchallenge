@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openlist.somarajuramprasadie.workers.dev/schema/openlist-status-1.0.json",
+  "title": "OpenList practice status 1.0",
+  "type": "object",
+  "required": ["openlist", "id", "name", "country", "city", "areas", "accepting", "updated"],
+  "properties": {
+    "openlist": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "country": { "enum": ["IE", "UK", "CA", "US"] },
+    "city": { "type": "string" },
+    "address": { "type": "string" },
+    "areas": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "languages": { "type": "array", "items": { "type": "string" } },
+    "hours": { "type": "array", "items": { "type": "string" } },
+    "accessibility": { "type": "array", "items": { "type": "string" } },
+    "services": { "type": "array", "items": { "type": "string" } },
+    "insurance_networks": { "type": "array", "items": { "type": "string" } },
+    "accepting": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": { "enum": ["open", "waitlist", "closed"] },
+          "first_appointment_days": { "type": "integer", "minimum": 0 },
+          "wait_weeks": { "type": "integer", "minimum": 0 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "updated": { "type": "string", "format": "date" },
+    "page": { "type": "string", "format": "uri" },
+    "network_url": { "type": "string", "format": "uri" },
+    "agent_manifest": { "type": "string", "format": "uri" },
+    "demo": { "type": "boolean" }
+  }
+}

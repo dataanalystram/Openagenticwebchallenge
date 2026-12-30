@@ -1,0 +1,20 @@
+{
+  "id": "kirkstall",
+  "name": "Kirkstall Lane Surgery",
+  "network": "kirkstall_desk",
+  "country": "UK",
+  "city": "Leeds",
+  "address": "41 Kirkstall Lane, Leeds (demo address)",
+  "areas": ["LS5", "LS4"],
+  "languages": ["English", "Urdu", "Polish"],
+  "hours": ["Mon to Fri 8:00 to 18:30"],
+  "accessibility": ["Step-free entrance", "Accessible parking"],
+  "services": ["GP appointments", "Practice nurse", "Pharmacist clinics", "Childhood immunisations"],
+  "accepting": {
+    "nhs_in_area": {"status": "open", "first_appointment_days": 5, "note": "Registering new NHS patients who live in LS4 or LS5. No ID needed."},
+    "nhs_out_of_area": {"status": "closed", "note": "Not taking out-of-area patients."},
+    "temporary": {"status": "open", "first_appointment_days": 2, "note": "Temporary registration for up to 3 months."}
+  },
+  "theme": "#005eb8",
+  "updated": "2026-12-30"
+}

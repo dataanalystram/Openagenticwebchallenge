@@ -1,0 +1,20 @@
+{
+  "id": "curragower",
+  "name": "Curragower Family Practice",
+  "network": "curragower_desk",
+  "country": "IE",
+  "city": "Limerick",
+  "address": "14 Clancy Strand, Limerick (demo address)",
+  "areas": ["V94", "V95"],
+  "languages": ["English", "Irish", "Polish"],
+  "hours": ["Mon to Fri 8:30 to 18:00", "Sat 9:30 to 12:30"],
+  "accessibility": ["Step-free entrance", "Ground-floor consulting rooms"],
+  "services": ["General consultations", "Childhood vaccines", "Women's health", "Chronic disease management"],
+  "accepting": {
+    "private": {"status": "waitlist", "wait_weeks": 10, "note": "Private list is full. The waiting list is open."},
+    "medical_card": {"status": "open", "first_appointment_days": 6, "note": "Taking medical card patients who live in V94 or V95."},
+    "gp_visit_card": {"status": "open", "first_appointment_days": 6, "note": "Taking GP visit card patients who live in V94 or V95."}
+  },
+  "theme": "#155e63",
+  "updated": "2026-12-30"
+}

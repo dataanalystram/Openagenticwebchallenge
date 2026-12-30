@@ -1,0 +1,22 @@
+{
+  "id": "riverway",
+  "name": "Riverway Community Primary Care",
+  "network": "riverway_desk",
+  "country": "US",
+  "city": "Boston",
+  "address": "200 Riverway, Boston, MA (demo address)",
+  "areas": ["021", "022"],
+  "languages": ["English", "Spanish", "Haitian Creole"],
+  "hours": ["Mon to Fri 7:30 to 19:00"],
+  "accessibility": ["Step-free entrance", "Interpreters on request"],
+  "services": ["Primary care", "Behavioral health", "Sliding-fee scale"],
+  "insurance_networks": ["Blue Cross Blue Shield PPO", "Tufts Health Plan", "Harvard Pilgrim"],
+  "accepting": {
+    "private_insurance": {"status": "open", "first_appointment_days": 38, "note": "Taking new patients on the plans listed. First visit about 38 days."},
+    "medicare": {"status": "open", "first_appointment_days": 30, "note": "Taking new Medicare patients."},
+    "medicaid": {"status": "open", "first_appointment_days": 21, "note": "Taking new MassHealth (Medicaid) patients."},
+    "self_pay": {"status": "open", "first_appointment_days": 14, "note": "Sliding-fee scale by income and family size."}
+  },
+  "theme": "#1f4e79",
+  "updated": "2026-12-30"
+}

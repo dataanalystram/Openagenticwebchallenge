@@ -1,0 +1,26 @@
+{
+  "live": {
+    "finder": "https://openlist.somarajuramprasadie.workers.dev/",
+    "practices": {
+      "curragower": "https://openlist-curragower.somarajuramprasadie.workers.dev/",
+      "abbeyriver": "https://openlist-abbeyriver.somarajuramprasadie.workers.dev/",
+      "ballinacurra": "https://openlist-ballinacurra.somarajuramprasadie.workers.dev/",
+      "mungretgate": "https://openlist-mungretgate.somarajuramprasadie.workers.dev/",
+      "kirkstall": "https://openlist-kirkstall.somarajuramprasadie.workers.dev/",
+      "danforth": "https://openlist-danforth.somarajuramprasadie.workers.dev/",
+      "riverway": "https://openlist-riverway.somarajuramprasadie.workers.dev/"
+    }
+  },
+  "local": {
+    "finder": "http://127.0.0.1:8080/",
+    "practices": {
+      "curragower": "http://localhost:8081/",
+      "abbeyriver": "http://localhost:8082/",
+      "ballinacurra": "http://localhost:8083/",
+      "mungretgate": "http://localhost:8084/",
+      "kirkstall": "http://localhost:8085/",
+      "danforth": "http://localhost:8086/",
+      "riverway": "http://localhost:8087/"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "openlist",
+  "version": "1.0.0",
+  "description": "Find a GP who will take you: GP practices publish their own agents on the open agentic web, and OpenList asks them for you.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node tools/build-all.mjs --env live",
+    "build:local": "node tools/build-all.mjs --env local",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "serve": "node vendor/agentify/scripts/serve_site.mjs dist/finder --port 8080",
+    "deploy": "node tools/deploy.mjs"
+  }
+}
