@@ -6,6 +6,8 @@
 
 ![OpenList home page](docs/screenshots/01-home.png)
 
+**Demo video (silent cut with captions, 1:51):** [docs/video/OpenList-submission-silent.mp4](docs/video/OpenList-submission-silent.mp4). Narration script: [docs/VIDEO.md](docs/VIDEO.md).
+
 ## The problem
 
 Finding a family doctor who is taking new patients has turned into a part-time job.

@@ -1,50 +1,37 @@
-# OpenList demo video: script and shot list
+# OpenList: 2-minute submission video and narration
 
-Under 2 minutes. Ram is on camera for the problem and the close, and his voice runs over the
-screen recording in the middle. Read at a normal pace: about 280 words in total.
+The video is `docs/video/OpenList-submission-silent.mp4`: 1 minute 51 seconds, silent, with captions.
+Play it and read the script over it, or record your screen and voice together (OBS or QuickTime).
+Each line is timed to what's on screen. At a calm pace it's about 260 words.
 
-The silent screen recording (`openlist-demo-screen.mp4`, 79 seconds) follows this order exactly.
-Use it as is, or record the same clicks yourself with OBS or QuickTime. `tools/record-demo.mjs`
-makes it again.
+| Time | On screen | You say |
+| --- | --- | --- |
+| 0:00 to 0:07 | Title card | "Hi, I'm Ram from Limerick. This is OpenList, built for the Open Agentic Web Challenge." |
+| 0:07 to 0:17 | The four big figures | "Finding a GP is a real problem. In Ireland, three in four GPs weren't taking new medical card patients. 5.9 million Canadians have no family doctor, and 102 million Americans live in shortage areas." |
+| 0:17 to 0:24 | Today vs with OpenList | "Today you phone practice after practice. When they all say no, you have no proof." |
+| 0:24 to 0:31 | "What we built" card | "So each practice runs a small agent on its own website. OpenList asks those agents for you, with your OK, and keeps every answer as dated proof." |
+| 0:31 to 0:39 | Search and consent | "I'm a medical card holder in Limerick. I search, and nothing is sent until I agree. My name is never sent." |
+| 0:39 to 0:44 | Results | "Each practice's own agent answers from its own rules. One can take me. Three are full." |
+| 0:44 to 0:54 | Real HSE list | "This list is real: the HSE's 2,876 medical card GPs. It doesn't say who's taking patients, so I phone and log each answer with one tap." |
+| 0:54 to 0:59 | Record | "Every answer is dated and fingerprinted, so it can't be quietly changed." |
+| 0:59 to 1:08 | Letter | "After three refusals, the HSE will assign me a GP. OpenList writes that letter from my record, and I send it myself." |
+| 1:08 to 1:15 | How the agents work | "There's no central server. The agents run in my browser on my own AI key, and each practice's agent lives on its own site." |
+| 1:15 to 1:27 | Real AI chat | "Here a real AI model, through Mozilla's Otari, reads my question, asks my OK for each practice, then talks to each practice's agent." |
+| 1:27 to 1:37 | AI result | "It saves the answers and tells me my next step. Judges can use their own key, and the search works with no key at all." |
+| 1:37 to 1:42 | A practice's page | "Any practice can join with one file and one command." |
+| 1:42 to 1:51 | Closing card | "It's live, free and open source, in four countries. OpenList turns 'sorry, we're full' into a GP. Thank you." |
 
-## 0:00 to 0:25. On camera: the problem
+## Before you upload
 
-> Hi, I'm Ram, and I live in Limerick. In Ireland, three in four GPs weren't taking new medical
-> card patients. If you need a GP, you phone practice after practice, and when they all say no,
-> you have nothing to show for it. It's the same in England, Canada and the US: 5.9 million
-> Canadians have no family doctor.
-
-## 0:25 to 0:40. On camera, or over the home page: what I built
-
-> So I built OpenList, on the open agentic web. Every GP practice runs its own small agent on
-> its own website. OpenList asks those agents for you, with your consent, and keeps every answer
-> as dated proof.
-
-## 0:40 to 1:50. Voice over the screen recording
-
-| Screen | Say |
-| --- | --- |
-| Home page, then the four big figures | "This is OpenList. These are the numbers behind the problem, each one sourced." |
-| "The problem we solve" table | "Today you phone each practice. With OpenList, one question goes to every practice near you." |
-| Search: Ireland, medical card, V94. Click Check practices now | "I'm a medical card holder in Limerick. I click Check." |
-| Consent dialog | "Nothing is contacted until I agree, and my name is never sent." |
-| Results | "Each practice's own agent answers from its own rules. One can take me. Three are full." |
-| Real HSE list | "This part is real: the HSE's list of medical card GPs near me. It doesn't say who's taking patients, so I phone them and log each answer with one tap." |
-| Your record | "Every answer goes into a record with a date and a fingerprint, so no line can be quietly changed." |
-| Write my letter | "After three refusals, the HSE will assign me a GP. OpenList writes that letter from my record. I add my details and send it myself." |
-| How the agents work | "Each agent lives on its own site and runs in my browser, on my own AI key. No central server holds my data." |
-| Real AI clip (`openlist-real-ai-chat-fast.mp4`, sped up, 46 s; use about 20 s of it) | "Or just ask. Here a real AI model reads my question, asks my OK for each practice, then asks four practices' own agents and saves the answers. Any practice can join with one file and one command." |
-
-## 1:50 to 2:00. On camera: the close
-
-> OpenList turns "sorry, we're full" into a GP. It's live, it works in four countries, and the
-> code is on GitHub. Thank you.
-
-## Checklist before you upload
-
-- Keep it under 2:00. Judges don't have to watch past 2 minutes.
-- You are on camera and explaining. The screen part shows the real site in a browser.
-- No music unless it's free to use, and no logos you don't have permission to show.
+- Keep the final cut under 2:00. This one is 1:51.
+- Your voice must explain the project. Your face is optional, but a few seconds on camera at the start helps.
+- No music unless it's free to use.
 - Upload to YouTube as Public, then paste the link into Devpost.
-- The real AI clip was recorded on the live site on 31 Dec 2026 with an Otari key (model alibaba/qwen3.8-flash). Judges use their own key; the search needs no key at all.
-- Timing with the AI clip: problem 20 s, what I built 10 s, screen clicks 55 s (stop after the letter), AI clip 20 s, close 10 s.
+
+## What's real in the video
+
+- The live site, the HSE list (published by HSE PCRS, 30 Dec 2026) and the figures, which are sourced on the page.
+- The AI chat was recorded on the live finder on 31 Dec 2026 with a real model (Otari EU, `alibaba/qwen3.8-flash`). The waiting parts of that clip are sped up.
+- The seven practices are demo practices, and the page says so.
+
+Remake the screen parts with `tools/record-demo.mjs` (clicks) and `tools/record-chat.mjs` (AI chat).
