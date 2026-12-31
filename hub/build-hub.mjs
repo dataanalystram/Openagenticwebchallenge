@@ -72,7 +72,7 @@ class HubBuilder {
   async build() {
     await rm(this.out, { recursive: true, force: true });
     await mkdir(path.join(this.out, "js"), { recursive: true });
-    for (const name of ["finder-page.js", "record-store.js", "finder-tools.js", "directory.js", "next-steps.js"]) {
+    for (const name of ["finder-page.js", "record-store.js", "finder-tools.js", "directory.js", "next-steps.js", "join.js"]) {
       await cp(path.join(HUB, "js", name), path.join(this.out, "js", name));
     }
     await cp(path.join(ROOT, "kit", "template", "js", "openlist-core.js"), path.join(this.out, "js", "openlist-core.js"));
@@ -91,6 +91,7 @@ class HubBuilder {
     await this.write("countries.json", `${JSON.stringify(this.countries, null, 2)}\n`);
     await cp(path.join(ROOT, "data", "ie-gms-gps.json"), path.join(this.out, "ie-gms-gps.json"));
     await this.write("index.html", this.page());
+    await this.write("join.html", this.joinPage());
     await this.write(`${NETWORK}.hocon`, this.hocon());
     await this.write("agent-manifest.json", `${JSON.stringify(this.manifest(), null, 2)}\n`);
     await this.write("links.json", `${JSON.stringify({ version: 1, networks: { [NETWORK]: {} } }, null, 2)}\n`);
@@ -345,6 +346,66 @@ class HubBuilder {
    *
    * :return: HTML text.
    */
+  joinPage() {
+    const c = this.countries.countries;
+    const opts = Object.entries(c).map(([code, info]) => `<option value="${code}"${code === "IE" ? " selected" : ""}>${esc(info.name)}</option>`).join("");
+    return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join OpenList as a GP practice</title>
+  <meta name="description" content="Make your practice's OpenList file in five minutes. It runs in your browser and sends nothing.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/hub.css">
+  <script type="module" src="js/join.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the form</a>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="./">${HubBuilder.logo(true)}<span>OpenList</span></a>
+    <nav aria-label="Main"><a href="./">Find a GP</a><a href="./#kit">For practices</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <section class="block join" aria-labelledby="join-heading">
+      <h1 id="join-heading">Join OpenList as a practice</h1>
+      <p class="intro">Tell patients who you are taking, so they stop phoning to ask. Fill this in once, then update it when your list opens or closes. It runs in your browser and sends nothing.</p>
+      <form id="join-form" class="join-form" novalidate>
+        <label>Practice name <input name="name" autocomplete="organization" required></label>
+        <label>Country <select id="j-country" name="country">${opts}</select></label>
+        <label class="wide">Address <input name="address" autocomplete="street-address" required></label>
+        <label>Town or city <input name="city" autocomplete="address-level2"></label>
+        <label>Areas you serve <input name="areas" aria-describedby="j-area-hint" required><span id="j-area-hint" class="hint"></span></label>
+        <label>Languages <input name="languages" value="English"></label>
+        <label>Opening hours <input name="hours" placeholder="Mon to Fri 9:00 to 17:00"></label>
+        <label>Accessibility <input name="accessibility" placeholder="Step-free entrance"></label>
+        <label>Services <input name="services" value="General consultations"></label>
+        <h2 class="wide">Who are you taking?</h2>
+        <div id="join-types" class="wide join-types"></div>
+        <p id="join-error" class="wide join-error" role="alert" tabindex="-1" hidden></p>
+        <div class="wide join-actions">
+          <button type="submit">Download your file</button>
+          <button type="button" id="j-request" class="ghost">Ask us to host it (GitHub)</button>
+        </div>
+      </form>
+      <div class="join-next">
+        <h2>Then</h2>
+        <ol>
+          <li>Download your file, or ask us to host it. The request opens on GitHub with your file filled in.</li>
+          <li>To host it yourself, run <code>node kit/build-practice.mjs your-file.json --out site</code>, then upload the <code>site</code> folder to any free static host.</li>
+          <li>When your list changes, edit the file and build again. Patients and their assistants see the change straight away.</li>
+        </ol>
+        <h2>Your file <button type="button" id="j-copy" class="ghost small">Copy</button></h2>
+        <pre class="code" id="join-json" tabindex="0" aria-label="Your practice file"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="site"><div class="wrap"><p>OpenList is free and open source. <a href="${REPO}">Source on GitHub</a>.</p></div></footer>
+</body>
+</html>
+`;
+  }
+
   page() {
     const c = this.countries.countries;
     const countryOptions = Object.entries(c).map(([code, info]) => `<option value="${code}"${code === "IE" ? " selected" : ""}>${esc(info.name)}</option>`).join("");
@@ -381,7 +442,7 @@ class HubBuilder {
 </head>
 <body>
   <a class="skip" href="#search">Skip to the search</a>
-  <div class="demo-note">Hackathon demo: every practice here is made up, so no request reaches a real doctor.${this.primary ? ` This copy runs on GitHub Pages; the <a href="${esc(this.primary)}">main site</a> also serves MCP.` : ""}</div>
+  <aside class="demo-note" aria-label="Demo notice">Hackathon demo: every practice here is made up, so no request reaches a real doctor.${this.primary ? ` This copy runs on GitHub Pages; the <a href="${esc(this.primary)}">main site</a> also serves MCP.` : ""}</aside>
   <header class="top"><div class="wrap">
     <a class="logo" href="./">${HubBuilder.logo(true)}<span>OpenList</span></a>
     <nav aria-label="Main"><a href="#search">Find a GP</a><a href="#problem">The problem</a><a href="#how">How it works</a><a href="#record">Your record</a><a href="#countries">Countries</a><a href="#kit">For practices</a><a href="#for-agents">For agents</a></nav>
@@ -448,7 +509,7 @@ class HubBuilder {
       <h2 id="problem-heading">The problem we solve</h2>
       <p class="intro">Today you phone practice after practice, and keep no proof when they all say no.</p>
       <table class="compare">
-        <thead><tr><th></th><th>Today</th><th>With OpenList</th></tr></thead>
+        <thead><tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">Today</th><th>With OpenList</th></tr></thead>
         <tbody>
           <tr><td>Who is open?</td><td>Phone each practice in office hours.</td><td>One question to every practice nearby.</td></tr>
           <tr><td>For someone like me?</td><td>Directories don’t say who they take.</td><td>Answers for your patient type.</td></tr>
@@ -538,7 +599,8 @@ class HubBuilder {
         <div class="kit-steps">
           <h3>Three steps</h3>
           <ol><li>Fill in who you are taking.</li><li>Run <code>node kit/build-practice.mjs</code> on it.</li><li>Upload the folder to any static host.</li></ol>
-          <p><a href="${REPO}/tree/main/kit">Get the kit on GitHub</a></p>
+          <p><a class="button-link" href="join.html">Make your practice file in 5 minutes</a></p>
+          <p><a href="${REPO}/tree/main/kit">Get the kit on GitHub</a> · <a href="${REPO}/blob/main/docs/PRACTICE-GUIDE.md">Guide for practice staff</a></p>
           <p class="muted">Demo practices built with it:</p><ul class="muted">${demoList}</ul>
         </div>
       </div>

@@ -430,7 +430,7 @@ export class PracticeBuilder {
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <div class="demo-banner">Demo practice for the OpenList project, not a real GP practice. Need a real GP? Try <a href="${esc(this.country.official_finder.url)}">${esc(this.country.official_finder.label)}</a> or <a href="${esc(this.finder)}">OpenList</a>.</div>
+  <aside class="demo-banner" aria-label="Demo notice">Demo practice for the OpenList project, not a real GP practice. Need a real GP? Try <a href="${esc(this.country.official_finder.url)}">${esc(this.country.official_finder.label)}</a> or <a href="${esc(this.finder)}">OpenList</a>.</aside>
   <header class="site"><div class="wrap"><span class="brand">${esc(p.name)}</span><nav aria-label="Page"><a href="#status">Who we take</a><a href="#check">Can you take me?</a><a href="#assistant">Ask us</a><a href="#for-agents">For agents</a></nav></div></header>
   <main id="page">
     <div class="wrap hero">

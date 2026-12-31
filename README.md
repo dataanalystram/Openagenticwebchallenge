@@ -115,6 +115,10 @@ The list is refreshed with `python3 tools/import-hse-gms.py` (see the file for t
 
 ## For practices: the Practice Kit
 
+**No-code sign-up:** [join.html](https://openlist.somarajuramprasadie.workers.dev/join.html) lets a receptionist fill in who the practice is taking, check the area codes, and download the practice file or open a prefilled request on GitHub. It runs in the browser and sends nothing. A test builds that file into a full practice site. Guide for staff: [docs/PRACTICE-GUIDE.md](docs/PRACTICE-GUIDE.md).
+
+![The join page](docs/screenshots/13-join.png)
+
 ![A demo practice built with the kit](docs/screenshots/09-practice.png)
 
 ```shell
@@ -156,6 +160,8 @@ The pages were checked with Hallmark's `sloplint` at eight widths in a real brow
 
 Every waiver and its reason is recorded at the top of each stylesheet.
 
+**Accessibility:** axe-core (WCAG 2.1 AA plus best practice) reports 0 issues on the finder at desktop and phone widths, on a practice page and on the join page, with no sideways scrolling on a 390 px phone. Checked on 31 Dec 2026.
+
 ## For judges: where to look
 
 | Criterion | Evidence |
@@ -181,7 +187,7 @@ node tools/build-all.mjs --env live
 node --test "tests/*.test.mjs"
 ```
 
-**58 tests, all passing.** They cover:
+**67 tests, all passing.** They cover:
 
 - **Rules**: every practice × patient type × area, closed beating out-of-area, missing areas
   flagged, and US plans listed when none is given.
@@ -255,7 +261,7 @@ node hub/build-hub.mjs --env pages --out site     # then publish site/ to the gh
 | Free, unrestricted testing until judging ends | Free hosting, no account, and a no-key path for every judge. |
 | Original work, open source used within its licence | MIT code. The vendored runtime is Apache 2.0 (see `NOTICE.md`), and Hallmark's tokens are MIT. |
 | Third-party data authorised | HSE PCRS list and cited figures are public. Demo practices are made up and labelled. |
-| Video under 2 minutes, entrant on camera, no copyrighted music | To be recorded by the entrant. `docs/SUBMISSION.md` has a script. |
+| Video under 2 minutes, entrant explaining, no copyrighted music | 1:51 cut with captions in `docs/video/`, narrated by the entrant from the timed script in `docs/VIDEO.md`. No music. |
 
 ## Tested with a real AI model
 
@@ -266,6 +272,7 @@ On 31 Dec 2026 the live finder ran a full conversation on a real model (Otari EU
 - The 7 status-publishing practices are demos with made-up data, labelled on every page. The
   HSE list is real, but it shows contracts, not who is taking patients. A real rollout needs
   practices to publish their status.
+- England: the NHS keeps an "accepting new patients" flag for GP practices, but its API needs NHS approval for each use case, so OpenList links to the NHS finder instead of reading it.
 - The record proves what was saved in your browser and in what order. It isn't a signed
   statement from a practice.
 - Figures are cited with dates. Check the official pages before relying on a rule.

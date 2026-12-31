@@ -286,3 +286,21 @@ body > dialog button { margin-right: var(--space-xs); }
 .letter-dialog::backdrop { background: color-mix(in oklab, var(--color-ink) 55%, transparent); }
 .letter-text { white-space: pre-wrap; font: 400 var(--text-sm)/1.6 var(--font-outlier); background: var(--color-paper); padding: var(--space-md); border: var(--rule-hair) solid var(--color-rule); margin-block: var(--space-md); max-height: 50svh; overflow: auto; }
 .letter-dialog h2 { font-size: var(--text-xl); }
+
+/* Join page */
+.join-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); margin-block: var(--space-md); }
+.join-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.join-form input, .join-form select { font: inherit; font-weight: 400; padding: 10px 12px; border: var(--rule-hair) solid var(--color-rule); border-radius: 6px; background: var(--color-paper); color: var(--color-ink); }
+.join-form .wide { grid-column: 1 / -1; }
+.join-form .hint { font-weight: 400; font-size: var(--text-sm); color: var(--color-ink-2); }
+.join-types { display: grid; gap: var(--space-sm); }
+.join-type { border: var(--rule-hair) solid var(--color-rule); border-radius: 8px; padding: var(--space-sm); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--space-md); }
+.join-type legend { font-weight: 700; padding: 0 6px; }
+.join-error { color: var(--color-error); font-weight: 600; }
+.join-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.join-next pre.code { max-height: 420px; overflow: auto; }
+button.small { font-size: var(--text-sm); padding: 4px 10px; margin-left: 8px; }
+@media (max-width: 640px) { .join-form, .join-type { grid-template-columns: 1fr; } }
+
+.join-form button.ghost, .join-next button.ghost { background: transparent; color: var(--color-accent); }
+.join-form button.ghost:hover, .join-next button.ghost:hover { background: var(--color-paper-2); }
