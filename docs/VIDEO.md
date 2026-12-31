@@ -33,7 +33,7 @@ makes it again.
 | Your record | "Every answer goes into a record with a date and a fingerprint, so no line can be quietly changed." |
 | Write my letter | "After three refusals, the HSE will assign me a GP. OpenList writes that letter from my record. I add my details and send it myself." |
 | How the agents work | "Each agent lives on its own site and runs in my browser, on my own AI key. No central server holds my data." |
-| Ask OpenList, then a practice's own page | "You can also just ask the assistant. And any practice can join with one file and one command. It's free and open source." |
+| Real AI clip (`openlist-real-ai-chat-fast.mp4`, sped up, 46 s; use about 20 s of it) | "Or just ask. Here a real AI model reads my question, asks my OK for each practice, then asks four practices' own agents and saves the answers. Any practice can join with one file and one command." |
 
 ## 1:50 to 2:00. On camera: the close
 
@@ -46,4 +46,5 @@ makes it again.
 - You are on camera and explaining. The screen part shows the real site in a browser.
 - No music unless it's free to use, and no logos you don't have permission to show.
 - Upload to YouTube as Public, then paste the link into Devpost.
-- Only show the chat if a key is set up. The main search needs no key.
+- The real AI clip was recorded on the live site on 31 Dec 2026 with an Otari key (model alibaba/qwen3.8-flash). Judges use their own key; the search needs no key at all.
+- Timing with the AI clip: problem 20 s, what I built 10 s, screen clicks 55 s (stop after the letter), AI clip 20 s, close 10 s.

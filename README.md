@@ -255,6 +255,10 @@ node hub/build-hub.mjs --env pages --out site     # then publish site/ to the gh
 | Third-party data authorised | HSE PCRS list and cited figures are public. Demo practices are made up and labelled. |
 | Video under 2 minutes, entrant on camera, no copyrighted music | To be recorded by the entrant. `docs/SUBMISSION.md` has a script. |
 
+## Tested with a real AI model
+
+On 31 Dec 2026 the live finder ran a full conversation on a real model (Otari EU, `alibaba/qwen3.8-flash`): it asked the visitor's OK for each practice, called four practices' own agents on their own sites, saved every answer to the record and offered next steps. Screenshot: `docs/screenshots/12-real-ai-chat.png`.
+
 ## Limits, honestly
 
 - The 7 status-publishing practices are demos with made-up data, labelled on every page. The
