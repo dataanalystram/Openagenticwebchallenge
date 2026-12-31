@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "checked": "2026-12-30",
+  "countries": {
+    "IE": {
+      "name": "Ireland",
+      "area_label": "Eircode",
+      "area_example": "V94 X2Y4",
+      "area_pattern": "^[A-Z][0-9][0-9W]$",
+      "problem": "Most Irish GPs have closed their lists, so people phone practice after practice looking for one that is open.",
+      "stats": [
+        {
+          "text": "Three in four GPs were not taking new medical card patients, and just over two thirds were not taking new private patients.",
+          "source": "Irish College of GPs research, reported by The Irish Times, 17 May 2025",
+          "url": "https://www.irishtimes.com/health/2025/05/17/irish-college-of-gps-conference-hears-75-of-members-not-taking-new-medical-card-patients/"
+        },
+        {
+          "text": "5,775 medical card and GP visit card holders asked the HSE for help finding a GP between January and July 2026.",
+          "source": "RTÉ News, 5 August 2026",
+          "url": "https://www.rte.ie/news/2026/0805/1586491-hse-gp"
+        }
+      ],
+      "patient_types": [
+        {
+          "id": "private",
+          "label": "Private patient"
+        },
+        {
+          "id": "medical_card",
+          "label": "Medical card"
+        },
+        {
+          "id": "gp_visit_card",
+          "label": "GP visit card"
+        }
+      ],
+      "refused_route": {
+        "who": [
+          "medical_card",
+          "gp_visit_card"
+        ],
+        "threshold": 3,
+        "text": "If you hold a medical card or GP visit card and 3 GPs in your area have said no, the HSE can assign you to a GP. Keep a note of each practice and date: your OpenList record does that for you.",
+        "contact": "HSE: 1800 700 700",
+        "url": "https://www2.hse.ie/services/schemes-allowances/medical-cards/about-the-medical-card/gps-who-accept-medical-cards/",
+        "private_text": "Private patients have no assignment route, so the record helps you see which practices keep a waiting list."
+      },
+      "official_finder": {
+        "label": "HSE: find a GP",
+        "url": "https://www2.hse.ie/services/find-a-gp/"
+      }
+    },
+    "UK": {
+      "name": "United Kingdom (England)",
+      "area_label": "Postcode",
+      "area_example": "LS5 3AB",
+      "area_pattern": "^[A-Z]{1,2}[0-9][0-9A-Z]?$",
+      "problem": "GPs are stretched thin, and people cannot tell which nearby practice will register them.",
+      "stats": [
+        {
+          "text": "England has one full-time GP for every 2,220 patients.",
+          "source": "The BMJ, analysis of NHS workforce data, 18 February 2026",
+          "url": "http://www.bmj.com/content/392/bmj.s301"
+        },
+        {
+          "text": "Only 56.9% of patients found it easy to contact their GP practice by phone.",
+          "source": "GP Patient Survey 2026 (Ipsos for NHS England), 9 July 2026",
+          "url": "https://www.ipsos.com/en-uk/2026-gp-patient-survey-results-released"
+        }
+      ],
+      "patient_types": [
+        {
+          "id": "nhs_in_area",
+          "label": "NHS patient, inside the practice area"
+        },
+        {
+          "id": "nhs_out_of_area",
+          "label": "NHS patient, outside the practice area"
+        },
+        {
+          "id": "temporary",
+          "label": "Temporary patient (up to 3 months)"
+        }
+      ],
+      "refused_route": {
+        "who": [
+          "nhs_in_area",
+          "nhs_out_of_area"
+        ],
+        "threshold": 1,
+        "text": "A practice that refuses you must say why in writing within 14 days. You do not need ID or proof of immigration status to register. If you are refused, your Integrated Care Board can allocate you to a practice.",
+        "contact": "Your local Integrated Care Board (ICB)",
+        "url": "https://pcse.england.nhs.uk/members-public/patient-allocations",
+        "private_text": ""
+      },
+      "official_finder": {
+        "label": "NHS: find a GP",
+        "url": "https://www.nhs.uk/service-search/find-a-gp"
+      }
+    },
+    "CA": {
+      "name": "Canada (Ontario)",
+      "area_label": "Postal code",
+      "area_example": "M4J 1A1",
+      "area_pattern": "^[A-Z][0-9][A-Z]$",
+      "problem": "Millions of people have no family doctor, and even people with one wait days to be seen.",
+      "stats": [
+        {
+          "text": "5.9 million adults have no regular family doctor, nurse practitioner or primary care team.",
+          "source": "OurCare Survey 2025 with the Canadian Medical Association, 8 December 2025",
+          "url": "https://www.cma.ca/about-us/what-we-do/press-room/new-survey-reveals-access-primary-care-growing-59-million-adults-canada-still-lack-regular-doctor"
+        },
+        {
+          "text": "Only 26% of adults got a same-day or next-day appointment the last time they needed one.",
+          "source": "CIHI, Primary health care in Canada 2026, 26 November 2026",
+          "url": "https://www.cihi.ca/en/primary-health-care-in-canada-access-experience-and-progress-2026/how-primary-health-care-is-working-for-canadians"
+        }
+      ],
+      "patient_types": [
+        {
+          "id": "provincial_card",
+          "label": "Ontario health card (OHIP)"
+        }
+      ],
+      "refused_route": {
+        "who": [
+          "provincial_card"
+        ],
+        "threshold": 1,
+        "text": "Join Health Care Connect, Ontario’s waiting list (online or by phone at 811). A Care Connector looks for a doctor or nurse practitioner who is taking patients. Urgent needs are matched first.",
+        "contact": "Health Care Connect: 811",
+        "url": "https://www.ontario.ca/page/find-family-doctor-or-nurse-practitioner",
+        "private_text": ""
+      },
+      "official_finder": {
+        "label": "Ontario: find a family doctor",
+        "url": "https://www.ontario.ca/page/find-family-doctor-or-nurse-practitioner"
+      }
+    },
+    "US": {
+      "name": "United States",
+      "area_label": "ZIP code",
+      "area_example": "02115",
+      "area_pattern": "^[0-9]{3}$",
+      "problem": "Finding a doctor who is in your insurance network and taking new patients means weeks of phone calls.",
+      "stats": [
+        {
+          "text": "102,257,076 people live in federally designated primary care shortage areas.",
+          "source": "HRSA shortage area summary, 30 September 2026",
+          "url": "https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport/"
+        },
+        {
+          "text": "New patients waited an average of 23.5 days for a family medicine appointment in 15 large metro areas.",
+          "source": "AMN Healthcare physician wait times survey, 27 May 2025",
+          "url": "https://ir.amnhealthcare.com/2025-05-27-New-Survey-Shows-Physician-Appointment-Wait-Times-Surge-19-Since-2022,-48-Since-2004"
+        }
+      ],
+      "patient_types": [
+        {
+          "id": "private_insurance",
+          "label": "Private or employer insurance"
+        },
+        {
+          "id": "medicare",
+          "label": "Medicare"
+        },
+        {
+          "id": "medicaid",
+          "label": "Medicaid"
+        },
+        {
+          "id": "self_pay",
+          "label": "No insurance (self-pay)"
+        }
+      ],
+      "refused_route": {
+        "who": [
+          "private_insurance",
+          "medicare",
+          "medicaid",
+          "self_pay"
+        ],
+        "threshold": 1,
+        "text": "There is no national assignment scheme. Federally funded health centers must serve everyone, even people who cannot pay, and set fees by income and family size.",
+        "contact": "HRSA: Find a Health Center",
+        "url": "https://findahealthcenter.hrsa.gov/",
+        "private_text": ""
+      },
+      "official_finder": {
+        "label": "HRSA: find a health center",
+        "url": "https://findahealthcenter.hrsa.gov/"
+      }
+    }
+  }
+}

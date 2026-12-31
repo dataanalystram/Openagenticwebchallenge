@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenList: find a GP who will take you</title>
+  <meta name="description" content="OpenList asks GP practices' own websites whether they can take you, with your OK for each, and keeps a dated record of every answer. Ireland, England, Ontario and the US.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Guide for language models">
+  <link rel="alternate" type="application/json" href="directory.json" title="OpenList directory">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenList","url":"https://dataanalystram.github.io/Openagenticwebchallenge/","applicationCategory":"HealthApplication","description":"Find a GP practice that is taking new patients, by asking practices' own agents with your consent.","isAccessibleForFree":true,"operatingSystem":"Any web browser"}</script>
+  <script type="module" src="js/finder-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#search">Skip to the search</a>
+  <aside class="demo-note" aria-label="Demo notice">Hackathon demo: every practice here is made up, so no request reaches a real doctor. This copy runs on GitHub Pages; the <a href="https://openlist.somarajuramprasadie.workers.dev/">main site</a> also serves MCP.</aside>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="4" style="fill:var(--color-highlight)"/><path d="M16 22h20M16 32h14M16 42h10" style="stroke:var(--color-accent)" stroke-width="5" stroke-linecap="square"/><path d="M36 41l6 6 11-14" fill="none" style="stroke:var(--color-accent)" stroke-width="5" stroke-linecap="square"/></svg><span>OpenList</span></a>
+    <nav aria-label="Main"><a href="#search">Find a GP</a><a href="#problem">The problem</a><a href="#how">How it works</a><a href="#record">Your record</a><a href="#countries">Countries</a><a href="#kit">For practices</a><a href="#for-agents">For agents</a></nav>
+  </div></header>
+  <section class="hero" aria-labelledby="hero-heading"><div class="wrap">
+    <div>
+      <h1 id="hero-heading">Find a GP who will take you.</h1>
+      <p class="lead">We ask each practice for you, and keep every answer as proof.</p>
+      <div class="actions"><a class="button-link" href="#search">Check practices near you</a><a class="button-link ghost" href="#how">How it works</a></div>
+    </div>
+    <figure class="sheet" aria-label="Example record">
+      <div class="sheet-head"><h2>Answers for a medical card holder in V94</h2><span class="muted">Example</span></div>
+      <table class="register">
+        <thead><tr><th>Practice</th><th>Answer</th><th class="num">First visit</th></tr></thead>
+        <tbody>
+          <tr><td>Curragower Family Practice</td><td><span class="chip can_register">Can take you</span></td><td class="num">6 days</td></tr>
+          <tr><td>Abbey River Medical Centre</td><td><span class="chip closed">Full</span></td><td class="num muted">No place</td></tr>
+          <tr><td>Ballinacurra Road Surgery</td><td><span class="chip closed">Full</span></td><td class="num muted">No place</td></tr>
+          <tr><td>Mungret Gate Health</td><td><span class="chip closed">Full</span></td><td class="num muted">No place</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="sheet-foot">Each line came from the practice’s own agent and is saved with its date.</figcaption>
+    </figure>
+  </div></section>
+  <section class="figures" aria-label="The problem in figures"><div class="wrap">
+    <div class="figure-cell"><strong>3 in 4</strong><p>Irish GPs were not taking new medical card patients.</p><a href="https://www.irishtimes.com/health/2025/05/17/irish-college-of-gps-conference-hears-75-of-members-not-taking-new-medical-card-patients/" rel="noopener">Irish College of GPs research, reported by The Irish Times, 17 May 2025</a></div>
+    <div class="figure-cell"><strong>2,876</strong><p>GPs are on the HSE medical card list. None of it says who is taking new patients.</p><a href="https://www.sspcrs.ie/libr/html/AllGPs_GMSContract.pdf" rel="noopener">HSE PCRS list, 30 December 2026</a></div>
+    <div class="figure-cell"><strong>5.9 million</strong><p>adults in Canada have no regular family doctor or nurse practitioner.</p><a href="https://www.cma.ca/about-us/what-we-do/press-room/new-survey-reveals-access-primary-care-growing-59-million-adults-canada-still-lack-regular-doctor" rel="noopener">OurCare Survey 2025 with the Canadian Medical Association, 8 December 2025</a></div>
+    <div class="figure-cell"><strong>102 million</strong><p>people in the US live in areas short of primary care.</p><a href="https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport/" rel="noopener">HRSA shortage area summary, 30 September 2026</a></div>
+  </div></section>
+  <main id="main">
+  <div class="wrap page-body">
+    <section class="search" id="search" aria-labelledby="search-heading">
+      <div class="sheet search-sheet">
+        <div class="sheet-head"><h2 id="search-heading">Who is the GP for?</h2><span class="muted">Only public status files are read. Nothing about you is sent.</span></div>
+        <form id="search-form">
+          <div><label for="search-country">Country</label><select id="search-country"><option value="IE" selected>Ireland</option><option value="UK">United Kingdom (England)</option><option value="CA">Canada (Ontario)</option><option value="US">United States</option></select></div>
+          <div><label for="search-type">I am a</label><select id="search-type"></select></div>
+          <div><label for="search-area" id="search-area-label">Eircode</label><input id="search-area" autocomplete="postal-code" placeholder="V94 X2Y4" required></div>
+          <div class="row-plan" id="search-plan-row" hidden><label for="search-plan">Insurance plan (private insurance only)</label><input id="search-plan" placeholder="Tufts Health Plan"></div>
+          <div class="buttons">
+            <button type="submit">Check practices now</button>
+            <button type="button" class="ghost" id="ask-assistant">Ask the assistant instead</button>
+            <span class="muted">No AI key needed.</span>
+          </div>
+        </form>
+        <p id="results-notice" class="muted" role="status"></p>
+        <div id="results" hidden></div>
+        <div id="real-gps" class="real-gps" hidden>
+          <div class="sheet-head"><h3>Real medical card GPs <span id="real-gps-place">near you</span></h3><span class="muted">HSE list, published <span id="real-gps-published"></span></span></div>
+          <p class="real-gps-lead">These are real GPs with a medical card contract. The HSE list does not say who is taking new patients, so phone them and log each answer. Three refusals let the HSE assign you a GP.</p>
+          <div class="real-gps-tools">
+            <label>Health area<select id="real-gps-area"></select></label>
+            <label>Search a street, town or GP<input id="real-gps-filter" type="search" autocomplete="off"></label>
+          </div>
+          <p id="real-gps-count" class="muted"></p>
+          <ul id="real-gps-list" class="real-gps-list"></ul>
+          <button type="button" class="small ghost" id="real-gps-more" hidden>Show all</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="problem" aria-labelledby="problem-heading">
+      <h2 id="problem-heading">The problem we solve</h2>
+      <p class="intro">Today you phone practice after practice, and keep no proof when they all say no.</p>
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">Today</th><th>With OpenList</th></tr></thead>
+        <tbody>
+          <tr><td>Who is open?</td><td>Phone each practice in office hours.</td><td>One question to every practice nearby.</td></tr>
+          <tr><td>For someone like me?</td><td>Directories don’t say who they take.</td><td>Answers for your patient type.</td></tr>
+          <tr><td>Proof of refusals</td><td>Nobody writes it down.</td><td>A dated, tamper-evident record.</td></tr>
+          <tr><td>For practices</td><td>The same call, again and again.</td><td>One file, their own rules.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="band-ink" id="how" aria-labelledby="how-heading"><div class="wrap">
+    <h2 id="how-heading">How the agents work</h2>
+    <p class="intro">Each agent lives on its own website and runs in your browser, on your key. No OpenList server sees your data.</p>
+    <div class="lanes" role="img" aria-label="You, the OpenList agent and each practice’s agent">
+      <div class="lane"><span class="lane-tag">Your browser</span><strong>You</strong><span>Hold the key, the search and the record.</span></div>
+      <div class="lane"><span class="lane-tag">The OpenList site</span><strong>OpenList agent</strong><span>Picks the practices and asks each one.</span></div>
+      <div class="lane"><span class="lane-tag">Each practice’s site</span><strong>Practice agents</strong><span>Answer with the practice’s own rules.</span></div>
+    </div>
+    <ol class="flow">
+      <li><span><b>You ask.</b> “Medical card, V94. Who can take me?”</span></li>
+      <li><span><b>OpenList plans.</b> It picks the practices that serve V94.</span></li>
+      <li><span><b>You approve.</b> A card shows each practice and the exact question. Your name is never in it.</span></li>
+      <li><span><b>The practice answers.</b> Its own agent checks its own rules: open, waiting list or full.</span></li>
+      <li><span><b>OpenList records.</b> Each answer is dated and chained, with what it means for you.</span></li>
+      <li><span><b>You join on their site.</b> The practice’s own window opens for your details.</span></li>
+    </ol>
+    <p class="muted">Other agents can call any of these networks. MCP clients can use <code>https://openlist.somarajuramprasadie.workers.dev/mcp</code>.</p>
+  </div></section>
+
+  <div class="wrap page-body">
+    <section class="block" id="record" aria-labelledby="record-heading">
+      <h2 id="record-heading">Your record</h2>
+      <p class="intro">Each answer is saved in this browser with its date and a fingerprint linked to the line before, so no line can be quietly changed.</p>
+      <div class="sheet">
+        <p id="record-advice" class="record-advice">No answers recorded yet.</p>
+        <p id="record-empty" class="muted">Run a check or ask the assistant.</p>
+        <table class="record"><thead><tr><th>#</th><th>When</th><th>Practice</th><th>Patient type</th><th>Answer</th><th>How</th><th>Fingerprint</th></tr></thead><tbody id="record-rows"></tbody></table>
+        <p id="record-verify" class="muted"></p>
+        <form id="phone-form" class="phone-form">
+          <label>Phoned a practice yourself? Practice name<input id="phone-practice" autocomplete="off" maxlength="160"></label>
+          <label>What they said<select id="phone-outcome"><option value="closed">Said no</option><option value="waitlist">Waiting list</option><option value="can_register">Can take me</option></select></label>
+          <button type="submit" class="small ghost">Add to my record</button>
+        </form>
+        <div class="record-actions">
+          <button type="button" class="small" id="letter-open">Write my letter</button>
+          <button type="button" class="small ghost" id="record-print">Print or save as PDF</button>
+          <button type="button" class="small ghost" id="record-download">Download (JSON)</button>
+          <button type="button" class="small ghost" id="record-clear">Delete my record</button>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-heading">
+      <h2 id="letter-heading">Your letter</h2>
+      <p class="muted">Built from your record. Fill in the parts in square brackets, then send it yourself. OpenList sends nothing.</p>
+      <pre id="letter-text" class="letter-text"></pre>
+      <p id="letter-said" class="muted" role="status"></p>
+      <div class="record-actions"><button type="button" class="small" id="letter-copy">Copy the letter</button><button type="button" class="small ghost" id="letter-close">Close</button></div>
+    </dialog>
+
+    <section id="assistant" class="assistant block" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask OpenList</h2>
+      <p>Tell it your country, patient type and area. It asks each practice, with a card for each first, and records every answer.</p>
+      <p class="assistant-note muted">No key? In AI model settings, choose Connect with OpenRouter for a free model. Your messages go only to the provider you choose.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="block" id="countries" aria-labelledby="countries-heading">
+      <h2 id="countries-heading">The same problem in four countries</h2>
+      <div class="tabs" role="tablist" aria-label="Countries"><button type="button" role="tab" data-country-tab="IE" aria-selected="true" aria-controls="country-IE">Ireland</button><button type="button" role="tab" data-country-tab="UK" aria-selected="false" aria-controls="country-UK">United Kingdom (England)</button><button type="button" role="tab" data-country-tab="CA" aria-selected="false" aria-controls="country-CA">Canada (Ontario)</button><button type="button" role="tab" data-country-tab="US" aria-selected="false" aria-controls="country-US">United States</button></div>
+      
+        <div class="country-grid" id="country-IE" role="tabpanel" data-country-panel="IE">
+          <div>
+            <div class="stat"><p>Three in four GPs were not taking new medical card patients, and just over two thirds were not taking new private patients.</p><a href="https://www.irishtimes.com/health/2025/05/17/irish-college-of-gps-conference-hears-75-of-members-not-taking-new-medical-card-patients/" rel="noopener">Irish College of GPs research, reported by The Irish Times, 17 May 2025</a></div>
+          </div>
+          <div class="route">
+            <h3>If no practice will take you</h3>
+            <p>If you hold a medical card or GP visit card and 3 GPs in your area have said no, the HSE can assign you to a GP. Keep a note of each practice and date: your OpenList record does that for you.</p>
+            <p><strong>HSE: 1800 700 700</strong>. <a href="https://www2.hse.ie/services/schemes-allowances/medical-cards/about-the-medical-card/gps-who-accept-medical-cards/" rel="noopener">Official page</a></p>
+            <p>Official directory: <a href="https://www2.hse.ie/services/find-a-gp/" rel="noopener">HSE: find a GP</a></p>
+          </div>
+        </div>
+        <div class="country-grid" id="country-UK" role="tabpanel" data-country-panel="UK" hidden>
+          <div>
+            <div class="stat"><p>England has one full-time GP for every 2,220 patients.</p><a href="http://www.bmj.com/content/392/bmj.s301" rel="noopener">The BMJ, analysis of NHS workforce data, 18 February 2026</a></div>
+          </div>
+          <div class="route">
+            <h3>If no practice will take you</h3>
+            <p>A practice that refuses you must say why in writing within 14 days. You do not need ID or proof of immigration status to register. If you are refused, your Integrated Care Board can allocate you to a practice.</p>
+            <p><strong>Your local Integrated Care Board (ICB)</strong>. <a href="https://pcse.england.nhs.uk/members-public/patient-allocations" rel="noopener">Official page</a></p>
+            <p>Official directory: <a href="https://www.nhs.uk/service-search/find-a-gp" rel="noopener">NHS: find a GP</a></p>
+          </div>
+        </div>
+        <div class="country-grid" id="country-CA" role="tabpanel" data-country-panel="CA" hidden>
+          <div>
+            <div class="stat"><p>5.9 million adults have no regular family doctor, nurse practitioner or primary care team.</p><a href="https://www.cma.ca/about-us/what-we-do/press-room/new-survey-reveals-access-primary-care-growing-59-million-adults-canada-still-lack-regular-doctor" rel="noopener">OurCare Survey 2025 with the Canadian Medical Association, 8 December 2025</a></div>
+          </div>
+          <div class="route">
+            <h3>If no practice will take you</h3>
+            <p>Join Health Care Connect, Ontario’s waiting list (online or by phone at 811). A Care Connector looks for a doctor or nurse practitioner who is taking patients. Urgent needs are matched first.</p>
+            <p><strong>Health Care Connect: 811</strong>. <a href="https://www.ontario.ca/page/find-family-doctor-or-nurse-practitioner" rel="noopener">Official page</a></p>
+            <p>Official directory: <a href="https://www.ontario.ca/page/find-family-doctor-or-nurse-practitioner" rel="noopener">Ontario: find a family doctor</a></p>
+          </div>
+        </div>
+        <div class="country-grid" id="country-US" role="tabpanel" data-country-panel="US" hidden>
+          <div>
+            <div class="stat"><p>102,257,076 people live in federally designated primary care shortage areas.</p><a href="https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport/" rel="noopener">HRSA shortage area summary, 30 September 2026</a></div>
+          </div>
+          <div class="route">
+            <h3>If no practice will take you</h3>
+            <p>There is no national assignment scheme. Federally funded health centers must serve everyone, even people who cannot pay, and set fees by income and family size.</p>
+            <p><strong>HRSA: Find a Health Center</strong>. <a href="https://findahealthcenter.hrsa.gov/" rel="noopener">Official page</a></p>
+            <p>Official directory: <a href="https://findahealthcenter.hrsa.gov/" rel="noopener">HRSA: find a health center</a></p>
+          </div>
+        </div>
+    </section>
+
+    <section class="block" id="kit" aria-labelledby="kit-heading">
+      <h2 id="kit-heading">For practices: the Practice Kit</h2>
+      <p class="intro">One JSON file and one command give a practice its page, status file, agent and bridge. Free and open source.</p>
+      <div class="country-grid">
+        <pre class="code">{
+  &quot;id&quot;: &quot;your-practice&quot;,
+  &quot;name&quot;: &quot;Your Practice&quot;,
+  &quot;country&quot;: &quot;IE&quot;,
+  &quot;areas&quot;: [
+    &quot;V94&quot;
+  ],
+  &quot;accepting&quot;: {
+    &quot;medical_card&quot;: {
+      &quot;status&quot;: &quot;open&quot;,
+      &quot;first_appointment_days&quot;: 6
+    }
+  }
+}</pre>
+        <div class="kit-steps">
+          <h3>Three steps</h3>
+          <ol><li>Fill in who you are taking.</li><li>Run <code>node kit/build-practice.mjs</code> on it.</li><li>Upload the folder to any static host.</li></ol>
+          <p><a class="button-link" href="join.html">Make your practice file in 5 minutes</a></p>
+          <p><a href="https://github.com/dataanalystram/Openagenticwebchallenge/tree/main/kit">Get the kit on GitHub</a> · <a href="https://github.com/dataanalystram/Openagenticwebchallenge/blob/main/docs/PRACTICE-GUIDE.md">Guide for practice staff</a></p>
+          <p class="muted">Demo practices built with it:</p><ul class="muted"><li><a href="https://openlist-abbeyriver.somarajuramprasadie.workers.dev/">Abbey River Medical Centre</a></li><li><a href="https://openlist-ballinacurra.somarajuramprasadie.workers.dev/">Ballinacurra Road Surgery</a></li><li><a href="https://openlist-curragower.somarajuramprasadie.workers.dev/">Curragower Family Practice</a></li><li><a href="https://openlist-danforth.somarajuramprasadie.workers.dev/">Danforth Green Family Health</a></li><li><a href="https://openlist-kirkstall.somarajuramprasadie.workers.dev/">Kirkstall Lane Surgery</a></li><li><a href="https://openlist-mungretgate.somarajuramprasadie.workers.dev/">Mungret Gate Health</a></li><li><a href="https://openlist-riverway.somarajuramprasadie.workers.dev/">Riverway Community Primary Care</a></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="for-agents" aria-labelledby="agents-heading">
+      <h2 id="agents-heading">For AI agents</h2>
+      <dl class="agents">
+        <dt>Agent network</dt><dd><code>https://dataanalystram.github.io/Openagenticwebchallenge/openlist_guide</code></dd>
+        <dt>Agent manifest</dt><dd><a href="agent-manifest.json">agent-manifest.json</a></dd>
+        <dt>Shared with every site</dt><dd><code>list_practices</code>, <code>get_country_guide</code> through the action bridge</dd>
+        <dt>Directory (CORS JSON)</dt><dd><a href="directory.json">directory.json</a></dd>
+        <dt>Country guides (CORS JSON)</dt><dd><a href="countries.json">countries.json</a></dd>
+        <dt>Guide for language models</dt><dd><a href="llms.txt">llms.txt</a></dd>
+        <dt>Agent card</dt><dd><a href=".well-known/agent-card.json">.well-known/agent-card.json</a></dd>
+        <dt>WebMCP tools</dt><dd><code>find_gp_practices</code>, <code>get_country_guide</code> (read only)</dd>
+        <dt>MCP server (read only)</dt><dd><code>https://openlist.somarajuramprasadie.workers.dev/mcp</code></dd>
+        <dt>Source</dt><dd><a href="https://github.com/dataanalystram/Openagenticwebchallenge">https://github.com/dataanalystram/Openagenticwebchallenge</a></dd>
+      </dl>
+    </section>
+  </div>
+  </main>
+  <dialog id="consent-dialog" aria-labelledby="consent-title">
+    <form method="dialog">
+      <h2 id="consent-title">Check these practices?</h2>
+      <p>OpenList will read each practice’s public status file. No name, key or search detail is sent; the answer is worked out in your browser.</p>
+      <ul id="consent-hosts"></ul>
+      <div class="actions"><button value="allow">Check them</button><button value="deny" class="ghost">Don’t contact anyone</button></div>
+    </form>
+  </dialog>
+  <footer class="site"><div class="wrap"><p>OpenList is open source. The practices are demo sites for the Open Agentic Web Challenge; their names, addresses and statuses are made up. Need a GP now? Use your country’s official directory, listed under Countries.</p></div></footer>
+</body>
+</html>

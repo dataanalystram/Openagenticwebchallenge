@@ -1,0 +1,58 @@
+{
+  "name": "OpenList",
+  "description": "Finds GP and family doctor practices that can take a patient, by asking each practice's own agent with the visitor's consent, and keeps a tamper-evident record of answers.",
+  "url": "https://dataanalystram.github.io/Openagenticwebchallenge/openlist_guide",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "OpenList",
+    "url": "https://github.com/dataanalystram/Openagenticwebchallenge"
+  },
+  "documentationUrl": "https://dataanalystram.github.io/Openagenticwebchallenge/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "find_gp",
+      "name": "Find a GP who will take you",
+      "description": "Asks practices in a country and area whether they can take one kind of patient.",
+      "tags": [
+        "healthcare-access",
+        "gp",
+        "family-doctor"
+      ]
+    },
+    {
+      "id": "country_guide",
+      "name": "What to do when refused",
+      "description": "The official route in Ireland, England, Ontario and the US when no practice can take you.",
+      "tags": [
+        "guide"
+      ]
+    },
+    {
+      "id": "answer_record",
+      "name": "Answer record",
+      "description": "Keeps a dated, hash-chained record of practice answers in the visitor's browser.",
+      "tags": [
+        "record"
+      ]
+    }
+  ],
+  "protocols": {
+    "open_agentic_web": {
+      "manifest": "https://dataanalystram.github.io/Openagenticwebchallenge/agent-manifest.json",
+      "network": "https://dataanalystram.github.io/Openagenticwebchallenge/openlist_guide"
+    },
+    "openlist": {
+      "directory": "https://dataanalystram.github.io/Openagenticwebchallenge/directory.json"
+    }
+  }
+}

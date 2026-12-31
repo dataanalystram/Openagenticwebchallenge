@@ -1,0 +1,97 @@
+{
+  "brand": "OpenList",
+  "networks": [
+    {
+      "name": "openlist_guide",
+      "front_man": "openlist_guide",
+      "hocon": "./openlist_guide.network.json",
+      "description": "Find a GP who will take you. OpenList asks each practice's own assistant, with your OK, and keeps a dated record of every answer.",
+      "tags": [
+        "agentified-website",
+        "openlist",
+        "healthcare-access",
+        "gp-finder",
+        "directory"
+      ],
+      "sample_queries": [
+        "I have a medical card and live in Limerick, Eircode V94. Which GPs can take me?",
+        "I just moved to Leeds, LS5. Can a GP practice register me on the NHS?",
+        "Which practices near Boston ZIP 021 take Tufts Health Plan?",
+        "Explain my record. What can I do if nobody will take me?",
+        "Can you book me an appointment with a doctor for tomorrow?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://openlist-abbeyriver.somarajuramprasadie.workers.dev",
+    "https://openlist-ballinacurra.somarajuramprasadie.workers.dev",
+    "https://openlist-curragower.somarajuramprasadie.workers.dev",
+    "https://openlist-danforth.somarajuramprasadie.workers.dev",
+    "https://openlist-kirkstall.somarajuramprasadie.workers.dev",
+    "https://openlist-mungretgate.somarajuramprasadie.workers.dev",
+    "https://openlist-riverway.somarajuramprasadie.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the GP practice sites in allowed_peers, after the visitor agrees on a card for each."
+  },
+  "agent_mcp": {
+    "protocol": "openlist-agent-mcp/v1",
+    "network": "openlist_guide",
+    "front_man": "openlist_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c4a"
+  },
+  "linking": {
+    "protocol": "openlist-link/v1",
+    "exports": [
+      {
+        "network": "openlist_guide",
+        "front_man": "openlist_guide",
+        "aliases": [
+          "openlist_guide"
+        ],
+        "url": "openlist_guide"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_finder_state",
+      "set_search",
+      "list_practices",
+      "get_country_guide",
+      "record_answer",
+      "clear_record"
+    ]
+  },
+  "openlist": {
+    "version": "1.0",
+    "directory": "./directory.json",
+    "countries": "./countries.json"
+  }
+}

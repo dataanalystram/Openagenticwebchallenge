@@ -1,0 +1,280 @@
+{
+  "format": "openlist-directory/1",
+  "generated": "2026-12-30",
+  "practices": [
+    {
+      "id": "abbeyriver",
+      "name": "Abbey River Medical Centre",
+      "country": "IE",
+      "city": "Limerick",
+      "areas": [
+        "V94"
+      ],
+      "page": "https://openlist-abbeyriver.somarajuramprasadie.workers.dev/",
+      "status_file": "https://openlist-abbeyriver.somarajuramprasadie.workers.dev/openlist.json",
+      "network_url": "https://openlist-abbeyriver.somarajuramprasadie.workers.dev/abbeyriver_desk",
+      "network_tool": "abbeyriver_desk",
+      "snapshot_at": "2026-12-30",
+      "snapshot": {
+        "name": "Abbey River Medical Centre",
+        "country": "IE",
+        "areas": [
+          "V94"
+        ],
+        "accepting": {
+          "private": {
+            "status": "waitlist",
+            "wait_weeks": 16,
+            "note": "List closed. Private waiting list open, about 16 weeks."
+          },
+          "medical_card": {
+            "status": "closed",
+            "note": "Not taking new medical card patients."
+          },
+          "gp_visit_card": {
+            "status": "closed",
+            "note": "Not taking new GP visit card patients."
+          }
+        },
+        "insurance_networks": []
+      }
+    },
+    {
+      "id": "ballinacurra",
+      "name": "Ballinacurra Road Surgery",
+      "country": "IE",
+      "city": "Limerick",
+      "areas": [
+        "V94"
+      ],
+      "page": "https://openlist-ballinacurra.somarajuramprasadie.workers.dev/",
+      "status_file": "https://openlist-ballinacurra.somarajuramprasadie.workers.dev/openlist.json",
+      "network_url": "https://openlist-ballinacurra.somarajuramprasadie.workers.dev/ballinacurra_desk",
+      "network_tool": "ballinacurra_desk",
+      "snapshot_at": "2026-12-30",
+      "snapshot": {
+        "name": "Ballinacurra Road Surgery",
+        "country": "IE",
+        "areas": [
+          "V94"
+        ],
+        "accepting": {
+          "private": {
+            "status": "open",
+            "first_appointment_days": 3,
+            "note": "Taking new private patients from V94."
+          },
+          "medical_card": {
+            "status": "closed",
+            "note": "Medical card list is full."
+          },
+          "gp_visit_card": {
+            "status": "closed",
+            "note": "GP visit card list is full."
+          }
+        },
+        "insurance_networks": []
+      }
+    },
+    {
+      "id": "curragower",
+      "name": "Curragower Family Practice",
+      "country": "IE",
+      "city": "Limerick",
+      "areas": [
+        "V94",
+        "V95"
+      ],
+      "page": "https://openlist-curragower.somarajuramprasadie.workers.dev/",
+      "status_file": "https://openlist-curragower.somarajuramprasadie.workers.dev/openlist.json",
+      "network_url": "https://openlist-curragower.somarajuramprasadie.workers.dev/curragower_desk",
+      "network_tool": "curragower_desk",
+      "snapshot_at": "2026-12-30",
+      "snapshot": {
+        "name": "Curragower Family Practice",
+        "country": "IE",
+        "areas": [
+          "V94",
+          "V95"
+        ],
+        "accepting": {
+          "private": {
+            "status": "waitlist",
+            "wait_weeks": 10,
+            "note": "Private list is full. The waiting list is open."
+          },
+          "medical_card": {
+            "status": "open",
+            "first_appointment_days": 6,
+            "note": "Taking medical card patients who live in V94 or V95."
+          },
+          "gp_visit_card": {
+            "status": "open",
+            "first_appointment_days": 6,
+            "note": "Taking GP visit card patients who live in V94 or V95."
+          }
+        },
+        "insurance_networks": []
+      }
+    },
+    {
+      "id": "danforth",
+      "name": "Danforth Green Family Health",
+      "country": "CA",
+      "city": "Toronto",
+      "areas": [
+        "M4J",
+        "M4K"
+      ],
+      "page": "https://openlist-danforth.somarajuramprasadie.workers.dev/",
+      "status_file": "https://openlist-danforth.somarajuramprasadie.workers.dev/openlist.json",
+      "network_url": "https://openlist-danforth.somarajuramprasadie.workers.dev/danforth_desk",
+      "network_tool": "danforth_desk",
+      "snapshot_at": "2026-12-30",
+      "snapshot": {
+        "name": "Danforth Green Family Health",
+        "country": "CA",
+        "areas": [
+          "M4J",
+          "M4K"
+        ],
+        "accepting": {
+          "provincial_card": {
+            "status": "waitlist",
+            "wait_weeks": 20,
+            "note": "Not rostering new patients directly. New patients come through Health Care Connect."
+          }
+        },
+        "insurance_networks": []
+      }
+    },
+    {
+      "id": "kirkstall",
+      "name": "Kirkstall Lane Surgery",
+      "country": "UK",
+      "city": "Leeds",
+      "areas": [
+        "LS5",
+        "LS4"
+      ],
+      "page": "https://openlist-kirkstall.somarajuramprasadie.workers.dev/",
+      "status_file": "https://openlist-kirkstall.somarajuramprasadie.workers.dev/openlist.json",
+      "network_url": "https://openlist-kirkstall.somarajuramprasadie.workers.dev/kirkstall_desk",
+      "network_tool": "kirkstall_desk",
+      "snapshot_at": "2026-12-30",
+      "snapshot": {
+        "name": "Kirkstall Lane Surgery",
+        "country": "UK",
+        "areas": [
+          "LS5",
+          "LS4"
+        ],
+        "accepting": {
+          "nhs_in_area": {
+            "status": "open",
+            "first_appointment_days": 5,
+            "note": "Registering new NHS patients who live in LS4 or LS5. No ID needed."
+          },
+          "nhs_out_of_area": {
+            "status": "closed",
+            "note": "Not taking out-of-area patients."
+          },
+          "temporary": {
+            "status": "open",
+            "first_appointment_days": 2,
+            "note": "Temporary registration for up to 3 months."
+          }
+        },
+        "insurance_networks": []
+      }
+    },
+    {
+      "id": "mungretgate",
+      "name": "Mungret Gate Health",
+      "country": "IE",
+      "city": "Limerick",
+      "areas": [
+        "V94",
+        "V95"
+      ],
+      "page": "https://openlist-mungretgate.somarajuramprasadie.workers.dev/",
+      "status_file": "https://openlist-mungretgate.somarajuramprasadie.workers.dev/openlist.json",
+      "network_url": "https://openlist-mungretgate.somarajuramprasadie.workers.dev/mungretgate_desk",
+      "network_tool": "mungretgate_desk",
+      "snapshot_at": "2026-12-30",
+      "snapshot": {
+        "name": "Mungret Gate Health",
+        "country": "IE",
+        "areas": [
+          "V94",
+          "V95"
+        ],
+        "accepting": {
+          "private": {
+            "status": "closed",
+            "note": "List closed, no waiting list."
+          },
+          "medical_card": {
+            "status": "closed",
+            "note": "List closed, no waiting list."
+          },
+          "gp_visit_card": {
+            "status": "closed",
+            "note": "List closed, no waiting list."
+          }
+        },
+        "insurance_networks": []
+      }
+    },
+    {
+      "id": "riverway",
+      "name": "Riverway Community Primary Care",
+      "country": "US",
+      "city": "Boston",
+      "areas": [
+        "021",
+        "022"
+      ],
+      "page": "https://openlist-riverway.somarajuramprasadie.workers.dev/",
+      "status_file": "https://openlist-riverway.somarajuramprasadie.workers.dev/openlist.json",
+      "network_url": "https://openlist-riverway.somarajuramprasadie.workers.dev/riverway_desk",
+      "network_tool": "riverway_desk",
+      "snapshot_at": "2026-12-30",
+      "snapshot": {
+        "name": "Riverway Community Primary Care",
+        "country": "US",
+        "areas": [
+          "021",
+          "022"
+        ],
+        "accepting": {
+          "private_insurance": {
+            "status": "open",
+            "first_appointment_days": 38,
+            "note": "Taking new patients on the plans listed."
+          },
+          "medicare": {
+            "status": "open",
+            "first_appointment_days": 30,
+            "note": "Taking new Medicare patients."
+          },
+          "medicaid": {
+            "status": "open",
+            "first_appointment_days": 21,
+            "note": "Taking new MassHealth (Medicaid) patients."
+          },
+          "self_pay": {
+            "status": "open",
+            "first_appointment_days": 14,
+            "note": "Sliding-fee scale by income and family size."
+          }
+        },
+        "insurance_networks": [
+          "Blue Cross Blue Shield PPO",
+          "Tufts Health Plan",
+          "Harvard Pilgrim"
+        ]
+      }
+    }
+  ]
+}

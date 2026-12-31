@@ -1,0 +1,30 @@
+# OpenList
+
+> Find a GP who will take you. OpenList asks GP practices' own websites, through the open agentic web, whether they can take a patient like you, with your consent for each one, and keeps a dated, tamper-evident record of every answer. Covers Ireland, England, Ontario and the US. All practices in this demo are made up.
+
+## The problem
+- Ireland: Most Irish GPs have closed their lists, so people phone practice after practice looking for one that is open. Three in four GPs were not taking new medical card patients, and just over two thirds were not taking new private patients. (Irish College of GPs research, reported by The Irish Times, 17 May 2025: https://www.irishtimes.com/health/2025/05/17/irish-college-of-gps-conference-hears-75-of-members-not-taking-new-medical-card-patients/)
+- United Kingdom (England): GPs are stretched thin, and people cannot tell which nearby practice will register them. England has one full-time GP for every 2,220 patients. (The BMJ, analysis of NHS workforce data, 18 February 2026: http://www.bmj.com/content/392/bmj.s301)
+- Canada (Ontario): Millions of people have no family doctor, and even people with one wait days to be seen. 5.9 million adults have no regular family doctor, nurse practitioner or primary care team. (OurCare Survey 2025 with the Canadian Medical Association, 8 December 2025: https://www.cma.ca/about-us/what-we-do/press-room/new-survey-reveals-access-primary-care-growing-59-million-adults-canada-still-lack-regular-doctor)
+- United States: Finding a doctor who is in your insurance network and taking new patients means weeks of phone calls. 102,257,076 people live in federally designated primary care shortage areas. (HRSA shortage area summary, 30 September 2026: https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport/)
+
+## For agents
+- [Agent manifest](https://dataanalystram.github.io/Openagenticwebchallenge/agent-manifest.json): network URL https://dataanalystram.github.io/Openagenticwebchallenge/openlist_guide
+- [Directory](https://dataanalystram.github.io/Openagenticwebchallenge/directory.json): every practice, its status file and agent network URL (CORS JSON).
+- [Country guides](https://dataanalystram.github.io/Openagenticwebchallenge/countries.json): patient types, sourced figures and the route when refused (CORS JSON).
+- [Agent card](https://dataanalystram.github.io/Openagenticwebchallenge/.well-known/agent-card.json)
+- WebMCP tools on the page, when the browser supports WebMCP: find_gp_practices, get_country_guide.
+- MCP server (Streamable HTTP, read only): https://openlist.somarajuramprasadie.workers.dev/mcp
+- Other agent sites may call the OpenList network; its bridge shares list_practices and get_country_guide with every site.
+
+## For practices
+- [OpenList Practice Kit](https://github.com/dataanalystram/Openagenticwebchallenge/tree/main/kit): publish your status as openlist.json and get your own agent network.
+
+## Practices in this demo
+- [Abbey River Medical Centre](https://openlist-abbeyriver.somarajuramprasadie.workers.dev/), Limerick, IE: status https://openlist-abbeyriver.somarajuramprasadie.workers.dev/openlist.json, network https://openlist-abbeyriver.somarajuramprasadie.workers.dev/abbeyriver_desk
+- [Ballinacurra Road Surgery](https://openlist-ballinacurra.somarajuramprasadie.workers.dev/), Limerick, IE: status https://openlist-ballinacurra.somarajuramprasadie.workers.dev/openlist.json, network https://openlist-ballinacurra.somarajuramprasadie.workers.dev/ballinacurra_desk
+- [Curragower Family Practice](https://openlist-curragower.somarajuramprasadie.workers.dev/), Limerick, IE: status https://openlist-curragower.somarajuramprasadie.workers.dev/openlist.json, network https://openlist-curragower.somarajuramprasadie.workers.dev/curragower_desk
+- [Danforth Green Family Health](https://openlist-danforth.somarajuramprasadie.workers.dev/), Toronto, CA: status https://openlist-danforth.somarajuramprasadie.workers.dev/openlist.json, network https://openlist-danforth.somarajuramprasadie.workers.dev/danforth_desk
+- [Kirkstall Lane Surgery](https://openlist-kirkstall.somarajuramprasadie.workers.dev/), Leeds, UK: status https://openlist-kirkstall.somarajuramprasadie.workers.dev/openlist.json, network https://openlist-kirkstall.somarajuramprasadie.workers.dev/kirkstall_desk
+- [Mungret Gate Health](https://openlist-mungretgate.somarajuramprasadie.workers.dev/), Limerick, IE: status https://openlist-mungretgate.somarajuramprasadie.workers.dev/openlist.json, network https://openlist-mungretgate.somarajuramprasadie.workers.dev/mungretgate_desk
+- [Riverway Community Primary Care](https://openlist-riverway.somarajuramprasadie.workers.dev/), Boston, US: status https://openlist-riverway.somarajuramprasadie.workers.dev/openlist.json, network https://openlist-riverway.somarajuramprasadie.workers.dev/riverway_desk

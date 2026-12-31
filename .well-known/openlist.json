@@ -1,0 +1,17 @@
+{
+  "protocol": "openlist-link/v1",
+  "exports": [
+    {
+      "network": "openlist_guide",
+      "front_man": "openlist_guide",
+      "aliases": [
+        "openlist_guide"
+      ],
+      "url": "openlist_guide"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

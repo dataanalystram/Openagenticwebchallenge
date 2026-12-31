@@ -1,0 +1,38 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/links.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/.well-known/openlist.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/.well-known/openlist-agent.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/openlist_guide.network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/directory.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/countries.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/ie-gms-gps.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/.well-known/agent-card.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

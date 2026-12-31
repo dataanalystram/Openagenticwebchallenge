@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join OpenList as a GP practice</title>
+  <meta name="description" content="Make your practice's OpenList file in five minutes. It runs in your browser and sends nothing.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/hub.css">
+  <script type="module" src="js/join.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the form</a>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="4" style="fill:var(--color-highlight)"/><path d="M16 22h20M16 32h14M16 42h10" style="stroke:var(--color-accent)" stroke-width="5" stroke-linecap="square"/><path d="M36 41l6 6 11-14" fill="none" style="stroke:var(--color-accent)" stroke-width="5" stroke-linecap="square"/></svg><span>OpenList</span></a>
+    <nav aria-label="Main"><a href="./">Find a GP</a><a href="./#kit">For practices</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <section class="block join" aria-labelledby="join-heading">
+      <h1 id="join-heading">Join OpenList as a practice</h1>
+      <p class="intro">Tell patients who you are taking, so they stop phoning to ask. Fill this in once, then update it when your list opens or closes. It runs in your browser and sends nothing.</p>
+      <form id="join-form" class="join-form" novalidate>
+        <label>Practice name <input name="name" autocomplete="organization" required></label>
+        <label>Country <select id="j-country" name="country"><option value="IE" selected>Ireland</option><option value="UK">United Kingdom (England)</option><option value="CA">Canada (Ontario)</option><option value="US">United States</option></select></label>
+        <label class="wide">Address <input name="address" autocomplete="street-address" required></label>
+        <label>Town or city <input name="city" autocomplete="address-level2"></label>
+        <label>Areas you serve <input name="areas" aria-describedby="j-area-hint" required><span id="j-area-hint" class="hint"></span></label>
+        <label>Languages <input name="languages" value="English"></label>
+        <label>Opening hours <input name="hours" placeholder="Mon to Fri 9:00 to 17:00"></label>
+        <label>Accessibility <input name="accessibility" placeholder="Step-free entrance"></label>
+        <label>Services <input name="services" value="General consultations"></label>
+        <h2 class="wide">Who are you taking?</h2>
+        <div id="join-types" class="wide join-types"></div>
+        <p id="join-error" class="wide join-error" role="alert" tabindex="-1" hidden></p>
+        <div class="wide join-actions">
+          <button type="submit">Download your file</button>
+          <button type="button" id="j-request" class="ghost">Ask us to host it (GitHub)</button>
+        </div>
+      </form>
+      <div class="join-next">
+        <h2>Then</h2>
+        <ol>
+          <li>Download your file, or ask us to host it. The request opens on GitHub with your file filled in.</li>
+          <li>To host it yourself, run <code>node kit/build-practice.mjs your-file.json --out site</code>, then upload the <code>site</code> folder to any free static host.</li>
+          <li>When your list changes, edit the file and build again. Patients and their assistants see the change straight away.</li>
+        </ol>
+        <h2>Your file <button type="button" id="j-copy" class="ghost small">Copy</button></h2>
+        <pre class="code" id="join-json" tabindex="0" aria-label="Your practice file"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="site"><div class="wrap"><p>OpenList is free and open source. <a href="https://github.com/dataanalystram/Openagenticwebchallenge">Source on GitHub</a>.</p></div></footer>
+</body>
+</html>
