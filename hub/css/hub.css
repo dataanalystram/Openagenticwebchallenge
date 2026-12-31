@@ -304,3 +304,4 @@ button.small { font-size: var(--text-sm); padding: 4px 10px; margin-left: 8px; }
 
 .join-form button.ghost, .join-next button.ghost { background: transparent; color: var(--color-accent); }
 .join-form button.ghost:hover, .join-next button.ghost:hover { background: var(--color-paper-2); }
+.block.join { padding-top: var(--space-2xl); }
